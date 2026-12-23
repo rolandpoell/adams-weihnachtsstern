@@ -49,6 +49,7 @@ function karteUI(k){leer();const r=cv.getBoundingClientRect(),f=r.width/VW,fy=r.
   k.o.forEach(([x,y],i)=>{const s=STUFEN[i],b=el(`<button class="ort" aria-label="${s.bonus?'Zusatzspiel':'Station '+(i+1)}: ${s.titel}"></button>`);b.style.left=r.left+x*f+'px';b.style.top=r.top+y*fy+'px';b.onclick=()=>{Ton.fx('klick');if(offen(i)){k.w=i;karteUI(k)}else wortInfo(s.bonus?`Öffnet sich nach Station ${s.ab}.`:'Zuerst die Station davor schaffen!')};wrap.append(b)});
   const s=STUFEN[k.w],i=el(`<div class="info"><div><h2>${s.bonus?'':k.w+1+'. '}${s.titel}</h2><p>${s.ort}</p></div><button class="btn klein">Spielen</button></div>`);i.prepend(POR(s.held));i.querySelector('button').onclick=()=>{Ton.fx('lat');starte(k.w)};wrap.append(i);
   function wortInfo(t){i.querySelector('p').textContent=t}
+  const me=el('<button class="menue" aria-label="Menü"><i></i><i></i><i></i></button>');me.onclick=()=>{Ton.fx('klick');menue([['Weiterspielen',()=>karteUI(k)]])};wrap.append(me);
   if(ST.frei>=8){const e=el('<button class="btn klein skip ab">Zum Abschluss</button>');e.onclick=()=>finale();wrap.append(e)}
   zeige(wrap)}
 function karte(w){const k=new Karte(clamp(w??ST.frei,0,w==null?7:STUFEN.length-1));setze(k);modus('full');k.groesse();Ton.spiel('deck');karteUI(k)}
@@ -68,19 +69,34 @@ function fertigStufe(nr,l,kekse){const s=STUFEN[nr],neu=!s.bonus&&nr>=ST.frei,al
 class Ende{
   constructor(){this.t=0;this.voll=alleLichter()>=ALLE_L}
   schritt(){this.t++;pSchritt();if(this.t==150){Ton.fx('sieg');puff(this.tx,this.ty,'#ffc94a',60,3.5)}if(this.t==200)this.brief();if(this.t>200&&this.t%(this.voll?34:70)==0){const x=20+Math.random()*(VW-40),y=VH*(.06+Math.random()*.3);for(const c of[['#ffc94a','#fff'],['#ff5470','#ffc94a'],['#8fe3ff','#fff'],['#a8d98a','#ffc94a']][Math.random()*4|0])puff(x,y,c,20,2.4)}}
-  brief(){const m=muckis()>=8,extra=this.voll?`Alle ${ALLE_L} Lichter${m?' und Mucki':''} gefunden. Ihr seid Weihnachtsmeister!`:m?'Mucki habt ihr überall entdeckt. Schnurr!':'',a=ABSCHLUSS,e=el(`<div class="brief"><h1>${a.titel}</h1><p>${a.text}</p><p class="lieb">${a.lieb}</p><p><strong>${a.absender}</strong><br>${a.mit}</p>${extra?`<p>${extra}</p>`:''}<div class="reihe"><button class="btn klein">Zur Karte</button></div></div>`);e.querySelector('button').onclick=()=>karte();zeige(e)}
-  male(g){const quer=VW>VH,i=BILD.ende;let k=1,ox=(VW-320)/2,oy=muckis()>=8||this.voll?30:4;if(quer){k=2.1;ox=Math.min(0,VW*.74-159*k);oy=34-236*k}
+  /* Aufstellung am Schluss: vier beschriftete Gruppen */
+  plan(){const quer=VW>VH,x0=quer?Math.round(VW*.49):2,b=VW-x0-2,namen=b>=226,rh=namen?60:48,y2=VH-rh-1,w=Math.round(b*.66);return{quer,x0,b,namen,y1:y2-rh-6,y2,w,xr:x0+w+4,wr:b-w-4}}
+  brief(){const m=muckis(),l=alleLichter(),meister=this.voll&&m>=8,a=ABSCHLUSS,[h1,h2]=a.titel.split(/, (?=l)/),lieb=a.lieb.split(/ (?=sehr, )/);
+    const e=el(`<div class="brief"><div class="innen"><div class="kopf"></div><h1 aria-label="${a.titel}"></h1><p>${a.text}</p><div class="lieb" role="img" aria-label="${a.lieb}"></div><p class="von"><strong>${a.absender}</strong><br>${a.mit}</p><div class="punkte"></div><button class="btn arc" aria-label="Zur Karte"></button></div></div>`),q=k=>e.querySelector(k);
+    q('.kopf').append(pixel(meister?'★ Weihnachtsmeister ★':'★ Stern gerettet ★','#8fe3ff'));q('h1').append(pixel(h1+',','#ffc94a','#a3203a'),pixel(h2,'#ffc94a','#a3203a'));
+    q('.lieb').append(pixel('♥ '+lieb[0],'#ff8fa3'),pixel((lieb[1]||'')+' ♥','#ff8fa3'));
+    for(const[n,v,z]of[['Zacken',Math.min(8,ST.frei),8],['Lichter',l,ALLE_L],['Mucki',m,8]]){const d=el('<div></div>');d.append(pixel(n,'#9fb0e6'),pixel(v+'/'+z,v>=z?'#ffc94a':'#fff'));q('.punkte').append(d)}
+    q('.btn').append(pixel('▶ Zur Karte','#4a2a00'));q('.btn').onclick=()=>karte();this.e=e;zeige(e);this.groesse()}
+  /* Der Brief darf die Figuren nie verdecken */
+  groesse(){if(!this.e||!this.e.isConnected)return;const r=cv.getBoundingClientRect(),p=this.plan();this.e.style.maxHeight=p.quer?'':Math.floor(r.top+(p.y1-9)/VH*r.height-this.e.offsetTop)+'px'}
+  male(g){const p=this.plan(),quer=p.quer,i=BILD.ende;let k=1,ox=(VW-320)/2,oy=Math.min(74,p.y1-262);if(quer){k=2.1;ox=Math.min(0,VW*.74-159*k);oy=34-236*k}
     R(g,'#0d0a2e',0,0,VW,VH);if(i)g.drawImage(i,Math.round(ox),Math.round(oy),320*k,573*k);this.tx=ox+159*k;this.ty=oy+232*k;
-    if(quer){R(g,'#c5d3f5',0,VH-50,VW,50);R(g,'#fff',0,VH-50,VW,3)}
+    if(quer){R(g,'#8fa3d8',0,p.y1+20,VW,VH);R(g,'#c5d3f5',0,p.y1+20,VW,3)}
     const q=clamp(this.t/150,0,1),e=1-(1-q)**3,sx=-30+(this.tx+30)*e,sy=VH*.75+(this.ty-VH*.75)*e-Math.sin(q*Math.PI)*70,gr=quer?64:52;licht(g,sx,sy,34+Math.sin(this.t*.06)*3,.3);if(q<1&&this.t%2==0)puff(sx,sy,'#ffd76a',1,.6);
     g.save();g.translate(Math.round(sx),Math.round(sy));g.rotate((1-q)*7);g.drawImage(S.stern(8),-gr/2,-gr/2,gr,gr);g.restore();
-    const hop=n=>-Math.abs(Math.sin(this.t*.09+n*.9))*(this.t>150?6:0),rolle=(w,x,y,n,o)=>{const h=hop(n);g.fillStyle='#2a3a7a50';g.fillRect(x+5,y+32,16,2);blit(g,w=='wichtel'?wichtel('froh'):hero(w,this.t>150&&(this.t/30+n|0)%3?'cheer':'idle',o),x,y+h)};
-    const x0=quer?VW*.5:4,b=quer?VW*.49:VW-8,y1=quer?VH-72:VH-116,y2=quer?VH-38:VH-62;
-    blit(g,S.mucki(this.t>150&&(this.t>>4)%2?'geh0':'sitz'),x0+4.5*b/6+12,y1+12);['harald','tina','jonas','julian','oma','wichtel'].forEach((w,n)=>rolle(w,Math.round(x0+(n+.5)*b/6-13),y1,n,w=='wichtel'?'':'xm'));
-    blit(g,S.schlange(),x0+3.5*b/6+10,y1+20);['roland','daniela','emil','marlena'].forEach((w,n)=>rolle(w,Math.round(x0+b*.14+(n+.5)*b*.72/4-13),y2,n+2));
-    if(!quer){ptxt(g,'Familie Adam',VW/2,y1-14,'#ffd76a',1,'c','#1a1430');ptxt(g,'Familie Pöll',VW/2,y2+40,'#fff',1,'c','#1a1430')}
+    const da=this.t>150,gruppe=(x,y,w,titel,farbe,wer)=>{const br=wer.map(([a,n])=>p.namen?n.length*6-1:26),luft=(w-br.reduce((a,b)=>a+b,0))/wer.length;let cx=x;wer.forEach(([a,n,o],i)=>{const m=cx+luft/2+br[i]/2,h=da?-Math.abs(Math.sin(this.t*.09+(m+y)*.05))*6:0;cx+=br[i]+luft;
+        g.fillStyle='#2a3a7a60';g.fillRect(Math.round(m-8),y+33,16,2);
+        if(a=='mucki')blit(g,S.mucki(da&&(this.t>>4)%2?'geh0':'sitz'),Math.round(m-13),y+13);else if(a=='schlange')blit(g,S.schlange(),Math.round(m-12),y+19+(da?Math.round(h/3):0));else blit(g,a=='wichtel'?wichtel('froh'):hero(a,da&&(this.t/30+i|0)%3?'cheer':'idle',o||''),Math.round(m-13),Math.round(y+1+(a=='wichtel'?h/3+1:h)));
+        if(p.namen)ptxt(g,n,m,y+38,i%2?'#ffe9a8':'#fff',1,'c','#1a1430')});
+      const ty=y+(p.namen?47:36);R(g,'#1a1430',x,ty,w,12);R(g,farbe,x+1,ty+1,w-2,10);ptxt(g,titel,x+w/2,ty+3,'#fff',1,'c','#1a1430')};
+    gruppe(p.x0,p.y1,p.w,'Familie Adam','#b3263e',[['harald','Harry','xm'],['tina','Tina','xm'],['jonas','Joni','xm'],['julian','Juli','xm']]);
+    gruppe(p.xr,p.y1,p.wr,p.wr<74?'Oma+Mucki':'Schwauna-Oma','#c4621c',[['oma','Oma','xm'],['mucki','Mucki']]);
+    gruppe(p.x0,p.y2,p.w,'Familie Pöll','#1f7a56',[['roland','Roland'],['daniela','Daniela'],['emil','Emil'],['marlena','Marlena']]);
+    gruppe(p.xr,p.y2,p.wr,'Auch dabei','#4a57a8',[['wichtel','Wichtel'],['schlange','Sissi']]);
     schnee(g,T,VW,VH,0,60);pMale(g,0,0)}
 }
+/* Pixelschrift des Spiels als Bild für Fenster */
+function pixel(t,farbe,schatten){const n=t.length*6,c=mk(n*4,(schatten?10:9)*4+4),g=c.getContext('2d');ptxt(g,t,0,8,farbe,4,'l',schatten);c.className='px';c.style.setProperty('--n',n);c.setAttribute('aria-hidden','true');return c}
 function finale(){leer();PT.length=0;setze(new Ende());modus('full');Ton.spiel('stille')}
 
 window.SPIEL={get szene(){return szene},starte,karte,finale,titel,fertigStufe,K,H,takt(n){for(let i=0;i<n;i++)schritt()},get pause(){return pause},set pause(v){pause=v},leer};

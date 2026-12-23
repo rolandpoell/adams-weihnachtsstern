@@ -16,7 +16,7 @@ const LEVEL={
   b.kekse(5,1,4).brett(10,3,3).kekse(10,4,3).packerl(4,15,17,19).ding('lauf',18,1).kekse(23,2,5,1.5);
   b.brett(30,3,3).brett(34,6,3).brett(38,9,3).kekse(34,7,3).ding('lat',39,10).ding('lauf',32,1).ding('lauf',41,1).kekse(44,2,5,1.5);
   b.stein(51,1).stein(52,1,1,2).ding('lauf',55,1).ding('flieg',58,4).ding('lauf',66,3).kekse(63,3,5).kekse(69,4,5,1);
-  b.ding('fahne',75,1).packerl(4,80,81).set(83,4,4);b.inhalt={83:'lat',15:'knoedel',19:'herz',80:'socken',81:'punsch',102:'reh'};b.ding('tafel',12,1,{s:'Klein geworden? Schnitzel hilft!'});
+  b.ding('fahne',75,1).packerl(4,80,81).set(83,4,4);b.inhalt={83:'lat',15:'knoedel',19:'herz',80:'socken',81:'punsch',102:'suppe'};b.ding('tafel',12,1,{s:'Klein geworden? Schnitzel hilft!'});
   b.ding('lauf',81,1).ding('lauf',87,1).ding('flieg',90,4).kekse(91,2,5,1.5).brett(98,4,4).kekse(98,5,4).packerl(5,102).ding('lauf',100,2).ding('lauf',106,2).kekse(109,3,5,1.2);
   b.ding('feder',118,1).kekse(118,5,1).brett(120,7,5).kekse(120,8,2).ding('lat',123,8).ding('lauf',122,1).ding('lauf',127,1);
   b.boden(132,134,1).boden(134,136,2).boden(136,139,3).kekse(136,4,3).ding('flieg',141,3).ding('zacke',147,1).ding('mucki',52,3).ding('tafel',7,1,{s:'Vöcklabruck. Grantln verboten!'}).ding('tafel',65,3,{s:'Parkplatz nur für Rentiere'}).ding('tafel',141,1,{s:'Zacke: 100 Meter. Oder so.'});return b},
@@ -26,14 +26,14 @@ const LEVEL={
   b.ding('lift',67,1,{r:30,ax:'x'}).ding('lift',74,2,{r:28,ax:'y'}).ding('lat',72,7).kekse(76,4,4).kekse(68,4,3);
   b.ding('fahne',82,1).packerl(4,85).brett(88,4,3).brett(92,8,3).kekse(88,5,3).ding('lat',93,9).ding('lauf',86,1).ding('lauf',95,1).ding('saege',90,1,{r:30}).kekse(99,3,7,2);
   b.kiste(108,1,2,3).ding('saege',114,1,{r:44}).stein(118,1,1,3).ding('lauf',121,1).packerl(4,112).kekse(124,3,8,2);
-  b.kiste(136,1,1,5).kekse(138,1,4).ding('lauf',141,1).ding('saege',147,1,{r:36}).stein(151,1,2,3).kekse(151,4,2).ding('zacke',157,1);b.packerl(4,6,27,132);b.inhalt={6:'knoedel',27:'socken',31:'herz',85:'reh',112:'herz',132:'punsch'};b.ding('mucki',36,5).ding('tafel',7,1,{s:'Büro. Bitte anklopfen, ist eh alles Holz.'}).ding('tafel',82,1,{s:'Vorsicht, frisch gehobelt!'}).ding('tafel',133,1,{s:'Heute schon Sägespäne gezählt?'});return b},
+  b.kiste(136,1,1,5).kekse(138,1,4).ding('lauf',141,1).ding('saege',147,1,{r:36}).stein(151,1,2,3).kekse(151,4,2).ding('zacke',157,1);b.packerl(4,6,27,132);b.inhalt={6:'knoedel',27:'socken',31:'herz',85:'suppe',112:'herz',132:'punsch'};b.ding('mucki',36,5).ding('tafel',7,1,{s:'Büro. Bitte anklopfen, ist eh alles Holz.'}).ding('tafel',82,1,{s:'Vorsicht, frisch gehobelt!'}).ding('tafel',133,1,{s:'Heute schon Sägespäne gezählt?'});return b},
  dach(){const b=new Bau(162);b.boden(0,20).boden(23,36,1).boden(39,52,3).boden(55,70,1).boden(73,90).boden(93,104,2).boden(107,122,4).boden(125,138,2).boden(141,162);
   b.kekse(4,1,4).ding('feuer',10,1).ding('feuer',16,1).packerl(4,13).kekse(19,3,5,1.2).ding('lauf',28,2).ding('feuer',31,2).ding('feuer',32,2).kekse(35,4,5,1);
   b.brett(41,6,3).brett(45,9,3).ding('lat',46,10).kekse(41,7,3).ding('lauf',45,4).ding('feuer',49,4).ding('flieg',54,6).ding('lauf',60,2).stein(63,2,1,2).ding('feuer',66,2).kekse(69,3,5,1);
   b.ding('fahne',75,1).packerl(4,79).stein(82,4,5).stein(86,1,1,3).ding('feuer',82,1,{hp:14}).ding('feuer',83,1,{hp:14}).ding('lat',85,1).kekse(82,5,5).ding('lauf',78,1).kekse(89,3,5,1.2);
   b.ding('lauf',97,3).ding('feuer',100,3).ding('flieg',105,6).kekse(103,5,5,1).ding('lauf',112,5).ding('feder',115,5).kekse(115,9,1).brett(117,10,3).ding('lat',118,11).ding('feuer',119,5).kekse(121,5,5,1);
   b.ding('lauf',129,3).ding('lauf',133,3).ding('feuer',135,3).packerl(6,131).kekse(137,3,5,1);
-  b.ding('feuer',147,1).ding('feuer',149,1).ding('feuer',151,1).ding('zacke',157,1);b.packerl(4,8).packerl(5,26).packerl(6,95);b.inhalt={8:'knoedel',13:'herz',26:'punsch',79:'herz',95:'socken',131:'reh'};b.ding('mucki',84,5).ding('tafel',6,1,{s:'Rauchfangkehrer hat heute frei'}).ding('tafel',57,2,{s:'Löschwasser bitte nicht trinken'}).ding('tafel',143,1,{s:'Nur noch drei Funken, Juli!'});return b},
+  b.ding('feuer',147,1).ding('feuer',149,1).ding('feuer',151,1).ding('zacke',157,1);b.packerl(4,8).packerl(5,26).packerl(6,95);b.inhalt={8:'knoedel',13:'herz',26:'punsch',79:'herz',95:'socken',131:'suppe'};b.ding('mucki',84,5).ding('tafel',6,1,{s:'Rauchfangkehrer hat heute frei'}).ding('tafel',57,2,{s:'Löschwasser bitte nicht trinken'}).ding('tafel',143,1,{s:'Nur noch drei Funken, Juli!'});return b},
  heim(){const b=new Bau(120);b.boden(0,18).boden(21,34,1).boden(37,50).boden(53,60,2).boden(63,120);
   b.kekse(4,1,4).ding('lauf',11,1).packerl(4,8).kekse(17,3,5,1.2).ding('feuer',27,2).ding('lauf',30,2);
   b.stein(24,5,5).kekse(33,3,5,1);
@@ -44,7 +44,7 @@ const LEVEL={
 };
 
 const GROESSE=[[10,14],[10,20],[12,27]];
-const EXTRA={herz:['Mhm, Schnitzel!','#ff9fb0'],reh:['Wildrehbraten! Unbesiegbar!','#ffd76a'],knoedel:['Riesenknödel! Riesig!','#ffe9a8'],punsch:['Kinderpunsch! Schneller!','#ff8a98'],socken:['Omas Wollsocken! Höher!','#8be0a8']};
+const EXTRA={herz:['Mhm, Schnitzel!','#ff9fb0'],reh:['Wildrehbraten! Unbesiegbar!','#ffd76a'],suppe:['Palatschinkensuppe! Stark!','#ffd76a'],knoedel:['Riesenknödel! Riesig!','#ffe9a8'],punsch:['Kinderpunsch! Schneller!','#ff8a98'],socken:['Omas Wollsocken! Höher!','#8be0a8']};
 class Lauf{
   constructor(nr){const s=STUFEN[nr];this.nr=nr;this.s=s;this.welt=s.art;this.W=WELT[s.art];this.spiel=true;
     const b=LEVEL[s.art]();this.b=b;this.g=b.g;this.w=b.w;this.e=b.e;this.sch=[];
@@ -123,8 +123,8 @@ class Lauf{
     if(Math.abs(e.x-p.x)>VW*1.3)continue;const n=this.nah(e);
     switch(e.t){
      case'keks':if(n){this.kekse++;Ton.fx('muenze');puff(e.x+7,e.y+7,'#ffd76a',4,1);this.e.splice(i,1)}break;
-     case'herz':case'reh':case'knoedel':case'punsch':case'socken':this.rollt(e);if(e.y>300){this.e.splice(i,1);break}if(!n||e.n<12)break;this.e.splice(i,1);puff(e.x+7,e.y+7,EXTRA[e.t][1],10,2);wort(EXTRA[e.t][0],e.x+8,e.y-8,EXTRA[e.t][1]);
-      if(e.t=='herz'){p.herz=Math.min(3,p.herz+1);Ton.fx('lat');if(!p.gr)this.wachse(1)}else if(e.t=='reh'){p.stark=480;p.herz=3;Ton.fx('sieg');if(!p.gr)this.wachse(1)}else if(e.t=='knoedel'){if(p.gr==2)p.herz=Math.min(3,p.herz+1);this.wachse(2)}else{p[e.t=='punsch'?'flott':'hopp']=600;Ton.fx('extra')}break;
+     case'herz':case'reh':case'suppe':case'knoedel':case'punsch':case'socken':this.rollt(e);if(e.y>300){this.e.splice(i,1);break}if(!n||e.n<12)break;this.e.splice(i,1);puff(e.x+7,e.y+7,EXTRA[e.t][1],10,2);wort(EXTRA[e.t][0],e.x+8,e.y-8,EXTRA[e.t][1]);
+      if(e.t=='herz'){p.herz=Math.min(3,p.herz+1);Ton.fx('lat');if(!p.gr)this.wachse(1)}else if(e.t=='reh'||e.t=='suppe'){p.stark=480;p.kraft=e.t;p.herz=3;Ton.fx('sieg');if(!p.gr)this.wachse(1)}else if(e.t=='knoedel'){if(p.gr==2)p.herz=Math.min(3,p.herz+1);this.wachse(2)}else{p[e.t=='punsch'?'flott':'hopp']=600;Ton.fx('extra')}break;
      case'lat':e.y=e.y0+Math.sin(T*.06)*2;if(n){this.lat++;Ton.fx('lat');puff(e.x+7,e.y+8,'#ffd76a',18,2.2);wort('Laterne '+this.lat+'/3',e.x+7,e.y-6,'#ffd76a');this.e.splice(i,1)}break;
      case'mucki':if(n&&!e.da){e.da=1;wort(muckiDa(this.nr),e.x+12,e.y-10,'#ffb27a');puff(e.x+12,e.y+8,'#ffb27a',14,2)}break;
      case'fahne':if(n&&!e.an){e.an=1;this.cp={x:e.x+4,y:e.y+e.h};p.herz=Math.min(3,p.herz+1);if(!p.gr)this.wachse(1);Ton.fx('reihe');wort('Gespeichert',e.x+10,e.y-6)}break;
@@ -174,7 +174,7 @@ class Lauf{
        case'keks':g.drawImage(this.W.koin=='note'?S.note((e.x/16|0)%3):S.keks((f+(e.x/16|0))%4),Math.round(x),Math.round(y+(this.W.koin=='note'?Math.sin(T*.08+e.x)*1.5:0)));break;
        case'herz':licht(g,x+7,y+7,13,.25);blit(g,S.schnitzel(),x-1,y);break;
        case'knoedel':case'punsch':case'socken':licht(g,x+7,y+7,15+Math.sin(T*.2)*2,.3);blit(g,S[e.t](),x-2,y+15-S[e.t]().height);break;
-       case'reh':licht(g,x+8,y+7,18+Math.sin(T*.2)*3,.4);blit(g,S.reh(),x-3,y-2);break;
+       case'reh':case'suppe':licht(g,x+8,y+7,18+Math.sin(T*.2)*3,.4);blit(g,S[e.t](),x-3,y-2);break;
        case'mucki':blit(g,S.mucki(e.da?'sitz':(T>>6)%5?'schlaf':'sitz'),x-1,y-2);break;
        case'tafel':blit(g,S.tafel(),x-1,y-1);break;
        case'lat':licht(g,x+7,y+10,17+Math.sin(T*.1));blit(g,S.lat(),x,y);break;
@@ -190,5 +190,5 @@ class Lauf{
       if(k.an&&k.hp>0){const w=96,x=(VW-w)/2|0;ptxt(g,'Grant-Meter',VW/2,30,'#fff',1,'c','#1a1430');R(g,'#1a1430',x-2,39,w+4,9);R(g,'#5a2a40',x,41,w,5);R(g,'#ff5470',x,41,w*k.hp/6,5)}}
     if(p.wandel||!(p.inv&&T%8<3)||this.ende){if(p.stark){licht(g,p.x-cx+p.w/2,p.y-cy+p.h/2,p.h+T%4,.4);if(T%3==0)puff(p.x+5,p.y+10,['#ffc94a','#ff5470','#8fe3ff','#fff'][T%4],1,1.4)}const faul=p.still>280;const pose=faul?(this.wer=='jonas'?'zock':this.wer=='julian'?'cheer':'r'+(T>>3)%4):this.ende?'cheer':p.akt&&this.wer!='tina'?'act':!p.boden&&p.coy<5?'jump':Math.abs(p.vx)>.3?'r'+(Math.floor(p.anim)%4):'idle';const h=hero(this.wer,pose,this.opt,p.wandel&&(p.wandel>>2)%2?p.alt:p.gr);blit(g,h,p.x-cx+p.w/2-h.width/2,p.y-cy+p.h+(h.height>34?3:2)-h.height,p.dir<0)}
     for(const e of this.e)if(e.t=='tafel'&&Math.abs(e.x-p.x)<34&&Math.abs(e.y-p.y)<50)sprechblase(g,e.s,e.x-cx+10,e.y-cy-26);if(this.spT)sprechblase(g,this.sp,p.x-cx+5,p.y-cy-20);
-    pMale(g,cx,cy);[[p.stark,480,'reh'],[p.flott,600,'punsch'],[p.hopp,600,'socken']].filter(a=>a[0]).forEach(([v,m,t],i)=>{const y=24+i*18;if(v>90||T%16<10)g.drawImage(S[t](),4,y);R(g,'#1a1430',26,y+6,34,6);R(g,EXTRA[t][1],27,y+7,32*v/m,4)});hud(g,{herz:p.herz,lat:this.lat,kekse:this.kekse,koin:this.W.koin})}
+    pMale(g,cx,cy);[[p.stark,480,p.kraft||'suppe'],[p.flott,600,'punsch'],[p.hopp,600,'socken']].filter(a=>a[0]).forEach(([v,m,t],i)=>{const y=24+i*18;if(v>90||T%16<10)g.drawImage(S[t](),4,y);R(g,'#1a1430',26,y+6,34,6);R(g,EXTRA[t][1],27,y+7,32*v/m,4)});hud(g,{herz:p.herz,lat:this.lat,kekse:this.kekse,koin:this.W.koin})}
 }

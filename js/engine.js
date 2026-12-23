@@ -71,7 +71,7 @@ const leer=()=>{ui.innerHTML=''};
 function el(html){const d=document.createElement('div');d.innerHTML=html.trim();return d.firstChild}
 function zeige(e){leer();ui.appendChild(e);return e}
 function fenster({bild:b,titel,text,extra='',knoepfe}){const f=el(`<div class="schleier"><div class="karte" role="dialog"><h2>${titel}</h2>${text?`<p>${text}</p>`:''}${extra}<div class="reihe"></div></div></div>`);
-  if(b)f.firstChild.prepend(b);for(const[n,fn,z]of knoepfe){const k=el(`<button class="btn ${z?'zwei':''}">${n}</button>`);k.onclick=()=>{Ton.fx('klick');fn()};f.querySelector('.reihe').append(k)}return zeige(f)}
+  if(b)f.firstChild.prepend(b);for(const[n,fn,z]of knoepfe){const k=el(`<button class="btn ${z?'zwei':''}">${n}</button>`);k.onclick=()=>{Ton.fx('klick');fn(k)};f.querySelector('.reihe').append(k)}return zeige(f)}
 function dialog(zeilen,fertig){let i=-1,txt='',n=0,uhr;pause=true;los();
   const d=el('<div class="dialog"><button class="btn klein zwei skip">Überspringen</button><div class="sprech"><i></i><div><strong></strong><p></p></div><button class="btn weiter">Weiter ▸</button></div></div>');
   const p=d.querySelector('p'),ende=()=>{clearInterval(uhr);leer();pause=false;fertig()};
@@ -79,8 +79,10 @@ function dialog(zeilen,fertig){let i=-1,txt='',n=0,uhr;pause=true;los();
     d.querySelector('strong').textContent=NAMEN[w];Ton.fx('klick');clearInterval(uhr);uhr=setInterval(()=>{n=Math.min(txt.length,n+1);p.textContent=txt.slice(0,n);if(n>=txt.length)clearInterval(uhr)},22)};
   d.weiter=next;d.onclick=e=>{e.target.closest('.skip')?ende():next()};zeige(d);next()}
 function pausieren(){if(!szene||!szene.spiel||pause||ui.children.length)return;pause=true;los();
-  const ton=()=>'Ton: '+(Ton.an?'an':'aus');
-  const f=fenster({titel:'Pause',text:PAUSE[Math.random()*PAUSE.length|0],knoepfe:[['Weiter',()=>{leer();pause=false}],['Neu starten',()=>starte(szene.nr,true),1],[ton(),()=>{Ton.an=!Ton.an;sichern();f.querySelectorAll('.btn')[2].textContent=ton()},1],['Zur Karte',()=>karte(),1]]})}
+  menue([['Weiterspielen',()=>{leer();pause=false}],['Neu starten',()=>starte(szene.nr,true),1],['Zur Karte',()=>karte(),1]])}
+/* Menü: im Spiel und auf der Landkarte gleich aufgebaut */
+function menue(oben){const ton=()=>Ton.an?'Ton: an':'Ton: aus';
+  fenster({titel:'Menü',text:PAUSE[Math.random()*PAUSE.length|0],knoepfe:[...oben,[ton(),k=>{Ton.an=!Ton.an;sichern();k.textContent=ton()},1],['Zum Start',()=>titel(),1]]}).firstChild.classList.add('menuefenster')}
 $('#pauseBtn').onclick=pausieren;
 
 /* Partikel */

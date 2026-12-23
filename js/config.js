@@ -32,7 +32,7 @@ const STUFEN=[
   hilfe:[['◀ ▶','Kekse verschieben'],['▼','Schneller sinken'],['A','Kekse drehen'],['B','Fallen lassen']],
   ziel:'Fülle 6 Reihen. Läuft das Blech über, räumt die Schwauna-Oma auf.',
   outro:[['oma','Sauber geschlichtet! Und da, im Vanillekipferl: eine Zacke!'],
-         ['oma','Und jetzt setzt euch her. Es gibt Schnitzel, und ein Kuchen zum Mitnehmen ist auch schon eingepackt.']]},
+         ['oma','Und jetzt setzt euch her. Es gibt Suppe mit Palatschinken drin, dann Schnitzel, und ein Kuchen zum Mitnehmen ist auch schon eingepackt.']]},
  {titel:'Hochbetrieb beim Tischler',ort:'Tinas Tischlerei',held:'tina',art:'holz',a:'Doppelsprung',b:'Sprint',
   intro:[['tina','Eigentlich mach ich hier das Büro. Aber wer hat die Holzwürmer hereingelassen?'],
          ['tina','Gut, dass ich so viel trainiert hab. Aufwärmen brauch ich mich nicht mehr!']],
@@ -71,7 +71,7 @@ const STUFEN=[
   ziel:'Triff den Wichtel sechsmal, bis sein Grant weg ist.',
   outro:[['wichtel','Is ja gut, i hör schon auf. I wollt doch nur … einmal mitfeiern.'],
          ['jonas','Warum sagst du das nicht gleich? Komm einfach mit!'],
-         ['oma','Bei uns ist immer noch ein Platzerl frei. Es gibt Wildrehbraten, und nachher einen Keks.'],
+         ['oma','Bei uns ist immer noch ein Platzerl frei. Heut ist Weihnachten, da gibt’s meinen Wildrehbraten! Und nachher einen Keks.'],
          ['wichtel','Rehbraten? Und an Keks? Für mi? … Da, nehmt’s die letzte Zacke. Und frohe Weihnachten!']]},
  {titel:'Mucki-Dienst',ort:'Zusatzspiel bei der Schwauna-Oma',held:'mucki',art:'mucki',a:'Leckerli',b:'Wolle',bonus:1,ab:2,
   intro:[['oma','Kinder, ich geh nur schnell einkaufen. Passt’s mir gut auf den Mucki auf!'],
@@ -79,7 +79,7 @@ const STUFEN=[
          ['julian','Ich hol den Korb. Ganz schnell!']],
   hilfe:[['◀ ▶','Mit dem Korb laufen und auffangen'],['A','Leckerli werfen, wenn Mucki hungrig ist'],['B','Wolle werfen, wenn ihm fad ist']],
   ziel:'Halte durch, bis die Schwauna-Oma zurück ist. Stell dich zum Werfen unter Mucki.',
-  outro:[['oma','So, da bin ich wieder! War er brav, mein Mucki?'],['mucki','Schnurrrr. (Ich war ein Engel.)'],['oma','Dann gibt’s jetzt Schnitzel für alle. Und für Mucki ein Stückerl vom Rehbraten.']]},
+  outro:[['oma','So, da bin ich wieder! War er brav, mein Mucki?'],['mucki','Schnurrrr. (Ich war ein Engel.)'],['oma','Dann gibt’s jetzt Schnitzel für alle. Und Mucki kriegt natürlich auch ein Stückerl.']]},
  {titel:'Petri Heil, Harry!',ort:'Zusatzspiel am Attersee',held:'harald',art:'fisch',bonus:1,ab:4,
   intro:[['harald','Endlich fischen! Nur ich, der See und absolute Ruhe.'],['tina','Aber nicht wieder erzählen, er war sooo groß und ist dir ausgekommen!'],
          ['harald','Ganz unten wohnt der alte Hecht Herbert. Heuer erwisch ich ihn!']],
@@ -93,13 +93,13 @@ const STUFEN=[
   outro:[['jonas','Zwölf auf einen Streich! Sogar der Mucki ist mitgerutscht.'],['mucki','Miau. (Nie wieder. Pfoten kalt.)']]}
 ];
 const PAUSE=['Trink einen Schluck Punsch. Kinderpunsch, eh klar.','Kurz strecken! Tina macht derweil 40 Kniebeugen.','Die Schwauna-Oma fragt, ob du eh was gegessen hast.','Harry ist inzwischen zwei Kilometer weiter.','Mucki hat sich auf die Tastatur gelegt.','Joni sagt: nur noch ein Level!','Juli prüft, ob der Christbaum gelöscht werden muss.'];
-const KUCHEN=['Die Schwauna-Oma packt dir ein Stück Kuchen ein.','Schwauna-Oma: „Magst noch ein Schnitzel? Bist ja ganz dünn!“','Mucki schnurrt anerkennend.','Harry ist die Strecke gleich noch einmal gelaufen.','Tina hat dir eine Urkunde ausgedruckt. In dreifacher Ausfertigung.','Joni singt dir ein Ständchen.','Juli hält zur Feier den Schlauch hoch. Zugedreht, zum Glück.'];
+const KUCHEN=['Die Schwauna-Oma packt dir ein Stück Kuchen ein.','Schwauna-Oma: „Magst noch ein Schnitzel? Bist ja ganz dünn!“','Schwauna-Oma: „Zuerst ein Supperl mit Palatschinken, dann geht’s weiter!“','Mucki schnurrt anerkennend.','Harry ist die Strecke gleich noch einmal gelaufen.','Tina hat dir eine Urkunde ausgedruckt. In dreifacher Ausfertigung.','Joni singt dir ein Ständchen.','Juli hält zur Feier den Schlauch hoch. Zugedreht, zum Glück.'];
 /* Sprüche, wenn man auf der Startseite auf die Figuren tippt */
 const TIPPS={
  harald:['Sonntag, 20 km. Wer ist dabei?','Psst! Du verscheuchst die Fische.','Glatze spart Shampoo.'],
  tina:['Noch zehn Minuten Laufband!','Ablage P ist auch eine Ablage.','Wer hat die Kekse versteckt?'],
  jonas:['Gleich! Nur noch ein Level …','La la laaa! Ich sing mich ein.','Speichern nicht vergessen!'],
  julian:['Tatü tata!','Warum ist Schnee eigentlich weiß?','Vorhang auf!'],
- oma:['Habt’s ihr eh schon gegessen?','Magst ein Schnitzel?','Nimm dir einen Kuchen mit!','Noch ein Schnitzel?','Na gut: Schnitzel für ALLE!'],
+ oma:['Habt’s ihr eh schon gegessen?','Magst ein Schnitzel?','Nimm dir einen Kuchen mit!','Ein Supperl mit Palatschinken?','Na gut: Schnitzel für ALLE!'],
  mucki:['Miau.','Schnurrrr …','(Nicht den Bauch!)']
 };
