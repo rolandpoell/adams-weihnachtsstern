@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0f1638">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Familie Adam">
+<title>Familie Adam und der verlorene Weihnachtsstern</title>
+<meta name="description" content="Ein Weihnachtsabenteuer zum Durchspielen am Handy.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app" class="full">
+  <div id="screen">
+    <canvas id="c"></canvas>
+    <div id="ui"></div>
+    <button id="pauseBtn" aria-label="Pause"><i></i><i></i></button>
+  </div>
+  <div id="pad">
+    <div id="gravur">ADAM BOY<small>Weihnachtsedition 2026</small></div>
+    <div id="dpad" data-k="+" aria-label="Steuerkreuz"><b class="u"></b><b class="l"></b><b class="m"></b><b class="r"></b><b class="d"></b></div>
+    <div id="lr"><div class="t l" data-k="l" aria-label="Links"></div><div class="t r" data-k="r" aria-label="Rechts"></div></div>
+    <button id="swBtn">Wechseln</button>
+    <div id="ab">
+      <div class="k"><button id="btnB" data-k="b">B</button><span id="lblB"></span></div>
+      <div class="k"><button id="btnA" data-k="a">A</button><span id="lblA"></span></div>
+    </div>
+  </div>
+</div>
+<script src="js/config.js"></script>
+<script src="js/art.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/platformer.js"></script>
+<script src="js/minis.js"></script>
+<script src="js/extras.js"></script>
+<script src="js/main.js"></script>
+<script src="js/test.js"></script>
+</body>
+</html>
