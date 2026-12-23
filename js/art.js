@@ -36,16 +36,20 @@ const LOOK={
  emil:{dy:2,skin:'#f6cba8',sh:'#e3a987',hair:'#2f2220',hair2:'#4d3a33',top:'#8e2347',top2:'#24407f',leg:'#1f2440',shoe:'#fff'},
  marlena:{dy:4,skin:'#f8d2b4',sh:'#e8ab90',hair:'#6b4a34',hair2:'#8f6848',top:'#a9e0d0',top2:'#e8a0d4',leg:'#e8d9cf',shoe:'#ff6fa3'}
 };
-function hero(who,pose='idle',opt=''){
- return spr('h'+who+pose+opt,26,34,g=>{
-  const L=LOOK[who],P=(c,x,y,w,h)=>R(g,c,x,y+2,w,h),fw=opt=='fw',mus=opt=='mus',duck=pose=='duck',dy=duck?0:L.dy;
+/* gr: 0 klein, 1 normal, 2 riesig */
+function hero(who,pose='idle',opt='',gr=1){
+ if(gr==2){const k='R'+who+pose+opt;if(cache[k])return cache[k];const a=hero(who,pose,opt),c=mk(35,45),g=c.getContext('2d');g.imageSmoothingEnabled=false;g.drawImage(a,0,0,35,45);return cache[k]=c}
+ const kl=gr===0;
+ return spr('h'+who+pose+opt+(kl?'k':''),26,34,g=>{
+  const L=LOOK[who],P=(c,x,y,w,h)=>R(g,c,x,y+2,w,h),fw=opt=='fw',mus=opt=='mus',duck=pose=='duck'||kl,tief=kl&&pose=='duck'?2:0,dy=duck?0:L.dy;
   const b=pose=='r1'||pose=='r3'?-1:0;const top=fw?'#2b3557':mus?'#3a3f5c':L.top,top2=fw?'#1f2742':mus?'#2a2e47':L.top2,leg=fw?'#2b3557':mus?'#75705a':L.leg,shoe=fw?'#1c1a26':mus?'#fff':L.shoe;
   const lg=(x,y0,h0)=>{const h=Math.max(1,h0-dy),y=y0+h0-h;P(leg,x,y,3,h);P(shoe,x,y+h,4,2);if(fw)P('#ffe14a',x,y+h-2,3,1)};
-  if(duck){lg(8,26,3);lg(14,26,3)}
+  if(kl){if(pose=='r0'){lg(6,27,2);lg(15,26,2)}else if(pose=='r1'||pose=='r3'){lg(10,27,2);lg(12,27,2)}else if(pose=='r2'){lg(15,27,2);lg(7,26,2)}else if(pose=='jump'){lg(7,26,2);lg(15,25,2)}else{lg(8,27,2);lg(14,27,2)}}
+  else if(duck){lg(8,26,3);lg(14,26,3)}
   else if(pose=='r0'){lg(6,24,3);lg(15,24,4)}else if(pose=='r1'){lg(11,24,4);lg(12,24,5)}
   else if(pose=='r2'){lg(15,23,4);lg(7,24,4)}else if(pose=='r3'){lg(12,24,4);lg(10,24,5)}
   else if(pose=='jump'){lg(7,24,3);lg(15,22,3)}else{lg(8,24,5);lg(14,24,5)}
-  const ty=duck?21:17+b+dy,th=duck?6:8,hy=duck?6:b+dy;
+  const ty=kl?24+b+tief:duck?21:17+b+dy,th=kl?4-tief/2:duck?6:8,hy=kl?9+b+tief:duck?6:b+dy;
   if(who=='tina'||who=='daniela'||who=='marlena'){const la=who=='tina'&&!duck?6:0;P(L.hair2,3,hy+7,6,9+la);P(L.hair,4,hy+6,5,8+la);if(la)P('#fff3c9',5,hy+8,1,11)}
   P(top2,8,ty,9,th);P(top,9,ty,8,th-1);
   if(who=='oma'){P(top2,6,ty+1,13,th-1);P(top,7,ty+1,12,th-2);P('#b9dcf7',12,ty,4,1);P(top2,14,ty+1,1,3)}
@@ -53,12 +57,13 @@ function hero(who,pose='idle',opt=''){
   if(who=='tina')P('#ffd76a',13,ty+1);
   if(who=='jonas'&&!duck){P('#d9364a',11,ty+2,4,2);P('#fff',11,ty+4,5,1)}
   if(who=='julian'&&!fw&&!mus){P('#63b36a',12,ty+3,3,2)}
-  if(mus){for(let i=0;i<9;i+=3){P('#d9b98a',8+i,ty,1,th-1);P('#b5603c',8,ty+1+i,9,1)}}
+  if(mus){for(let i=0;i<(kl?3:9);i+=3){P('#d9b98a',8+i,ty,1,th-1);P('#b5603c',8,ty+1+i,9,1)}}
   if(who=='emil'){for(let i=0;i<8;i+=4)P('#24407f',9+i,ty,2,th-1);P('#ffd23c',12,ty+3,2,2)}
   if(who=='marlena'){P('#ff9fc0',10,ty+3,5,2);P('#ffc27a',12,ty+4,3,2);P('#c79ae8',9,ty+5,4,2)}
   if(fw){P('#ffe14a',8,ty+3,9,1);P('#dfe6f5',8,ty+4,9,1)}
   const hand=L.skin;
-  if(pose=='cheer'||pose=='jump'){P(top2,17,ty-4,2,6);P(hand,17,ty-6,2,2);P(top2,6,ty+(pose=='jump'?0:-4),2,5);P(hand,6,ty+(pose=='jump'?5:-6),2,2)}
+  if(kl){if(pose=='cheer'||pose=='jump'){P(top2,17,ty-1,2,3);P(hand,18,ty-3,2,2);P(top2,6,ty-1,2,3);P(hand,5,ty-3,2,2)}else if(pose=='act'){P(top2,15,ty+1,4,2);P(hand,19,ty+1,2,2)}else{P(top2,6,ty+1,2,2);P(hand,6,ty+3,2,1);P(top2,17,ty+1,2,2);P(hand,17,ty+3,2,1)}}
+  else if(pose=='cheer'||pose=='jump'){P(top2,17,ty-4,2,6);P(hand,17,ty-6,2,2);P(top2,6,ty+(pose=='jump'?0:-4),2,5);P(hand,6,ty+(pose=='jump'?5:-6),2,2)}
   else if(pose=='act'){P(top2,15,ty+1,5,2);P(hand,20,ty+1,2,2)}
   else if(pose=='r0'){P(top2,16,ty+2,3,2);P(hand,19,ty+1,2,2);P(top2,6,ty+2,2,3)}
   else if(pose=='r2'){P(top2,10,ty+2,3,4);P(hand,9,ty+5,2,2)}
@@ -124,6 +129,9 @@ let SCHNITZEL=false;
 const S={
  schnitzel:()=>spr('schnitzel',16,14,g=>{ell(g,'#b9742c',7,7,6,4);ell(g,'#e3a04a',7,6,5,3);R(g,'#f6c877',4,5,2,1);R(g,'#f6c877',8,7,2,1);R(g,'#fff27a',9,3,4,3);R(g,'#f2d23c',10,4,2,2)}),
  reh:()=>spr('reh',22,16,g=>{ell(g,'#dfe6f5',10,12,9,2);ell(g,'#6e3420',10,8,7,4);ell(g,'#93492c',9,7,5,2);R(g,'#c97a52',6,6,3,1);R(g,'#fff',17,5,3,2);R(g,'#fff',19,4,2,4);R(g,'#2f9e5f',4,11,2,1);R(g,'#d9364a',14,11,2,2)}),
+ knoedel:()=>spr('knoedel',18,16,g=>{ell(g,'#cfae72',8,8,7,6);ell(g,'#f3dfae',8,7,6,5);ell(g,'#fff6da',6,5,3,2);for(const[x,y,c]of[[5,8,'#4f9a4a'],[10,5,'#4f9a4a'],[11,10,'#4f9a4a'],[8,10,'#b9803e'],[12,7,'#b9803e'],[7,6,'#b9803e']])R(g,c,x,y,2,1)}),
+ punsch:()=>spr('punsch',18,18,g=>{R(g,'#fff',4,1,1,2);R(g,'#fff',8,1,1,2);R(g,'#d9364a',2,5,10,11);R(g,'#ff6b7e',2,5,2,11);R(g,'#8e1c33',3,5,8,2);R(g,'#ffb52e',5,5,3,1);R(g,'#d9364a',12,7,3,2);R(g,'#d9364a',14,8,2,5);R(g,'#d9364a',12,12,3,2);R(g,'#fff',5,9,5,1);R(g,'#fff',7,8,1,4)}),
+ socken:()=>spr('socken',18,18,g=>{R(g,'#fff',6,1,7,4);R(g,'#dfe6f5',6,3,7,1);for(let i=0;i<3;i++){R(g,i%2?'#fff':'#2f9e5f',7,5+i*2,6,2)}R(g,'#2f9e5f',4,11,9,4);R(g,'#fff',2,11,4,4);R(g,'#1f7a46',5,14,8,1)}),
  kuchen:()=>spr('kuchen',18,16,g=>{R(g,'#8a4c22',2,7,13,7);R(g,'#b9713c',2,7,13,2);R(g,'#fff',2,4,13,3);R(g,'#ffd0dc',2,10,13,1);ell(g,'#d9364a',8,3,2,2)}),
  mucki:p=>spr('mucki'+p,26,22,g=>{const o='#ee8133',d='#c05a1e',w='#fff8ee',P=(c,x,y,a,b)=>R(g,c,x,y,a,b);
    const kopf=(x,y,zu)=>{P(o,x,y+2,11,6);P(o,x+1,y+1,9,8);P(o,x,y,3,2);P(o,x+8,y,3,2);P(o,x,y-1,2,1);P(o,x+9,y-1,2,1);P('#ffb3a6',x+1,y,1,1);P('#ffb3a6',x+9,y,1,1);

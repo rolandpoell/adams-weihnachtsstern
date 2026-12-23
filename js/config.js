@@ -21,7 +21,7 @@ const STUFEN=[
  {titel:'Die singenden Gassen',ort:'Vöcklabruck',held:'jonas',art:'stadt',a:'Sprung',b:'Singen',
   intro:[['jonas','Der Stadtplatz ist voller grantiger Schneebälle! Und keiner singt mit.'],
          ['oma','Dann sing ihnen was vor, Joni. Du hast im Gesangskurs so fleißig geübt!']],
-  hilfe:[['◀ ▶','Laufen'],['A','Springen, länger halten = höher'],['B','Singen: Deine Noten verzaubern Grantler']],
+  hilfe:[['◀ ▶','Laufen'],['A','Springen, länger halten = höher'],['B','Singen: Deine Noten verzaubern Grantler'],['▣','Hüpf von unten gegen Packerl: Schnitzel macht groß, Knödel riesig!']],
   ziel:'Finde 3 Laternen und am Ende die Sternzacke.',
   outro:[['jonas','Die erste Zacke! Und die Schneebälle summen jetzt den Refrain.']]},
  {titel:'Schwauna-Omas Keksblech',ort:'Schwanenstadt',held:'oma',art:'keks',a:'Drehen',b:'Fallen',

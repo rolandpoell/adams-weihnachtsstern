@@ -23,6 +23,9 @@ function groesse(){
   else if(quer){VH=208;VW=clamp(Math.round(208*w/h),260,480)}
   else{VW=240;VH=clamp(Math.round(240*h/w),256,573)}
   cv.width=VW;cv.height=VH;G.imageSmoothingEnabled=false;szene&&szene.groesse&&szene.groesse()}
+/* Blendet der Hoster unten ein Abzeichen ein, rückt die Bedienung darüber */
+function freihalten(){const f=document.getElementById('nl-badge-frame'),da=f&&getComputedStyle(f).display!='none'&&f.offsetHeight>0;const v=da?'56px':'0px',st=document.documentElement.style;if(st.getPropertyValue('--frei')!=v){st.setProperty('--frei',v);groesse()}}
+setInterval(freihalten,700);
 addEventListener('resize',groesse);addEventListener('orientationchange',()=>setTimeout(groesse,200));
 function modus(m,o={}){app.className=m+(o.sw?' sw':'')+(o.pad?' p-'+o.pad:'');$('#lblA').textContent=o.a||'';$('#lblB').textContent=o.b||'';
   $('#btnA').parentNode.classList.toggle('off',!o.a);$('#btnB').parentNode.classList.toggle('off',!o.b);los();groesse()}
@@ -70,7 +73,7 @@ function zeige(e){leer();ui.appendChild(e);return e}
 function fenster({bild:b,titel,text,extra='',knoepfe}){const f=el(`<div class="schleier"><div class="karte" role="dialog"><h2>${titel}</h2>${text?`<p>${text}</p>`:''}${extra}<div class="reihe"></div></div></div>`);
   if(b)f.firstChild.prepend(b);for(const[n,fn,z]of knoepfe){const k=el(`<button class="btn ${z?'zwei':''}">${n}</button>`);k.onclick=()=>{Ton.fx('klick');fn()};f.querySelector('.reihe').append(k)}return zeige(f)}
 function dialog(zeilen,fertig){let i=-1,txt='',n=0,uhr;pause=true;los();
-  const d=el('<div class="dialog"><button class="btn klein zwei skip">Überspringen</button><div class="sprech"><i></i><div><strong></strong><p></p></div><em>Tippen ▸</em></div></div>');
+  const d=el('<div class="dialog"><button class="btn klein zwei skip">Überspringen</button><div class="sprech"><i></i><div><strong></strong><p></p></div><button class="btn weiter">Weiter ▸</button></div></div>');
   const p=d.querySelector('p'),ende=()=>{clearInterval(uhr);leer();pause=false;fertig()};
   const next=()=>{if(n<txt.length&&i>=0){n=txt.length;p.textContent=txt;return}if(++i>=zeilen.length)return ende();const[w,t]=zeilen[i];txt=t;n=0;d.querySelector('.sprech').firstChild.replaceWith(POR(w));
     d.querySelector('strong').textContent=NAMEN[w];Ton.fx('klick');clearInterval(uhr);uhr=setInterval(()=>{n=Math.min(txt.length,n+1);p.textContent=txt.slice(0,n);if(n>=txt.length)clearInterval(uhr)},22)};

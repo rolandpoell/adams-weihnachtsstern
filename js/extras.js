@@ -19,7 +19,7 @@ class Turm{
   get unten(){return 44-VH}
   schritt(){pSchritt();const p=this.p;for(const b of this.pl){if(b.r)b.x=b.x0+Math.sin(T*b.v+b.ph)*b.r;if(b.d)b.d--;if(b.weg>0)b.weg++}
     if(this.ende){if(++this.ende>110){this.ende=-1;fertigStufe(this.nr,this.gef.length,this.noten)}p.vy+=.3;p.y+=p.vy;if(p.y>this.top-20){p.y=this.top-20;p.vy=-3}return}
-    const ax=K.r-K.l;p.vx=clamp(p.vx+ax*.26,-2.7,2.7);if(ax)p.dir=ax;else p.vx*=.86;p.x+=p.vx;if(p.x<-10)p.x=this.B;if(p.x>this.B)p.x=-10;if(p.inv)p.inv--;
+    const ax=K.r-K.l;p.vx=clamp(p.vx+ax*.26,-2.7,2.7);if(ax)p.dir=ax;else p.vx*=.86;p.x+=p.vx;if(p.x<-10)p.x=this.B;if(p.x>this.B)p.x=-10;if(p.inv)p.inv--;if(p.kl&&!--p.kl)Ton.fx('gross');
     if(p.flug){p.flug--;p.vy=-6.4;if(T%2)puff(p.x+5,p.y+20,T%4?'#ffd76a':'#fff',1,1)}
     if(p.y<this.top-34)this.drueber=1;if(this.geist&&!this.drueber){p.x+=clamp((p.y<this.top+90?106:p.x)-p.x,-2,2);p.vy=-2.6;const z=[...this.tier,...(this.mu&&!this.mu.da?[this.mu]:[])].filter(t=>t.y<p.y+20).sort((a,b)=>b.y-a.y)[0];if(z&&p.y-z.y<120)p.x+=clamp(z.x-p.x-5,-3,3)}
     const vor=p.y+20;p.vy=Math.min(6,p.vy+.28);p.y+=p.vy;
@@ -31,7 +31,7 @@ class Turm{
     if(this.mu&&!this.mu.da&&nah2(this.mu.x,this.mu.y,p.x+5,p.y+10,18,20)){this.mu.da=1;wort(muckiDa(this.nr),106,this.mu.y-22,'#ffb27a')}
     for(const b of this.bes)if(!b.da&&nah2(b.p.x+b.p.w/2,b.y,p.x+5,p.y+10,18,18)){b.da=1;p.flug=56;Ton.fx('dash');wort('Besenflug!',106,p.y-20,'#8fe3ff')}
     for(const k of this.kr){if(k.weg)continue;k.x+=k.v;if(k.x<8||k.x>this.B-8)k.v*=-1;if(!nah2(k.x,k.y,p.x+5,p.y+10,15,17))continue;
-      if(p.flug||this.geist||(p.vy>0&&p.y+14<k.y)){k.weg=1;puff(k.x,k.y,'#566090',10,2);if(!p.flug)p.vy=-7;Ton.fx('stampf');wort('Kräh!',k.x,k.y-12)}else if(!p.inv){p.inv=70;p.vy=Math.max(p.vy,2);p.vx=p.x<k.x?-2.4:2.4;Ton.fx('aua');brumm()}}
+      if(p.flug||this.geist||(p.vy>0&&p.y+14<k.y)){k.weg=1;puff(k.x,k.y,'#566090',10,2);if(!p.flug)p.vy=-7;Ton.fx('stampf');wort('Kräh!',k.x,k.y-12)}else if(!p.inv){p.inv=70;p.kl=420;p.vy=Math.max(p.vy,2);p.vx=p.x<k.x?-2.4:2.4;Ton.fx('klein');wort('Huch, klein!',clamp(p.x,45,165),p.y-14,'#8fe3ff');brumm()}}
     // Kamera: folgt nach oben und steigt von selbst weiter
     const f=clamp(p.y/this.top,0,1);if(this.rast)this.rast--;else if(p.y<-70||this.cy<this.unten-20)this.cy-=.26+f*.34;
     const zy=p.y-VH*.5;if(zy<this.cy)this.cy+=(zy-this.cy)*.13;this.cy=clamp(this.cy,this.top-VH*.55,this.unten);
@@ -49,7 +49,7 @@ class Turm{
     for(const k of this.kr)if(!k.weg)blit(g,S.kraehe(T>>3&1,0),k.x-12+ox,k.y-cy-9,k.v<0);
     if(this.top-cy>-60){const y=this.top-cy;licht(g,ox+106,y-24,30,.25);if(!this.ende)blit(g,S.zacke(),ox+98,y-36+Math.sin(T*.07)*3)}
     if(this.ende)this.gef.forEach((t,i)=>blit(g,S[t.n](),ox+36+i*52+(i>0?20:0),this.top-cy-18-Math.abs(Math.sin(T*.12+i))*6));
-    if(!(p.inv&&T%8<3)){const h=hero('julian',this.ende?'cheer':p.vy<1?'jump':'idle','mus');if(p.flug)blit(g,S.besen(),p.x+ox-10,p.y-cy+12,p.dir<0);blit(g,h,p.x+ox-8,p.y-cy-12,p.dir<0);if(p.x<8)blit(g,h,p.x+ox-8+this.B+10,p.y-cy-12,p.dir<0)}
+    if(!(p.inv&&T%8<3)){const h=hero('julian',this.ende?'cheer':p.vy<1?'jump':'idle','mus',p.kl?0:1);if(p.flug)blit(g,S.besen(),p.x+ox-10,p.y-cy+12,p.dir<0);blit(g,h,p.x+ox-8,p.y-cy-12,p.dir<0);if(p.x<8)blit(g,h,p.x+ox-8+this.B+10,p.y-cy-12,p.dir<0)}
     // steigender Vorhangsaum
     if(!this.ende){for(let i=0;i<this.B;i+=14){const h=7+Math.sin(T*.06+i)*2;R(g,i%28?'#a32440':'#7d1a30',ox+i,VH-h,14,h+1);R(g,'#ffc94a',ox+i,VH-h,14,1)}}
     g.save();g.translate(ox,0);pMale(g,0,cy);g.restore();
