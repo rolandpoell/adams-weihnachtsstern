@@ -8,6 +8,11 @@ const ABSCHLUSS={
   absender:'Eure Familie Pöll',
   mit:'Roland, Daniela, Emil und Marlena'
 };
+const STUFE=[
+ {n:'Einfach',t:'Gemütlich, mit weniger Gegnern. Hinunterfallen kostet nichts.'},
+ {n:'Mittel',t:'Das normale Abenteuer für die ganze Familie.'},
+ {n:'Schwer',t:'Flotter und voller Grantler. Du startest klein und holst rote Sterne.'}
+];
 const VORSPANN=[
  ['oma','Kinder, kommt schnell! Der große Weihnachtsstern ist vom Baum verschwunden!'],
  ['wichtel','Hehehe! Alle feiern, nur mich fragt nie wer. Also gibt’s heuer kein Weihnachten!'],
@@ -28,9 +33,9 @@ const STUFEN=[
   intro:[['oma','So, meine Lieben, von der Schule abgeholt seid ihr. Zuerst die Hausübung, dann die Kekse!'],
          ['jonas','Schon fertig, Schwauna-Oma! Mathe war leicht.'],
          ['oma','Lauter Einser und trotzdem Zeit zum Zocken, du Schlaumeier! Dann ran ans Blech.'],
-         ['oma','Schlichtet mir sechs volle Reihen. In einem Keks steckt eine Zacke!']],
+         ['oma','Schlichtet mir {vier|sechs|acht} volle Reihen. In einem Keks steckt eine Zacke!']],
   hilfe:[['◀ ▶','Kekse verschieben'],['▼','Schneller sinken'],['A','Kekse drehen'],['B','Fallen lassen']],
-  ziel:'Fülle 6 Reihen. Läuft das Blech über, räumt die Schwauna-Oma auf.',
+  ziel:'Fülle {4|6|8} Reihen. Läuft das Blech über, räumt die Schwauna-Oma auf.',
   outro:[['oma','Sauber geschlichtet! Und da, im Vanillekipferl: eine Zacke!'],
          ['oma','Und jetzt setzt euch her. Es gibt Suppe mit Palatschinken drin, dann Schnitzel, und ein Kuchen zum Mitnehmen ist auch schon eingepackt.']]},
  {titel:'Hochbetrieb beim Tischler',ort:'Tinas Tischlerei',held:'tina',art:'holz',a:'Doppelsprung',b:'Sprint',
@@ -43,7 +48,7 @@ const STUFEN=[
   intro:[['harald','So, liebe Lehrlinge, heute wird’s praktisch. Der Wichtel hat uns die Rohre verdreht!'],
          ['harald','Merkt euch: Erst schauen, dann schrauben.']],
   hilfe:[['Tipp','Rohr antippen und drehen'],['➜','Links hinein, rechts hinaus']],
-  ziel:'Drei Leitungen. Für jede unter 60 Sekunden gibt es ein Licht.',
+  ziel:'Drei Leitungen. Für jede unter {90|60|45} Sekunden gibt es ein Licht.',
   outro:[['harald','Alles dicht! Und was kommt da aus der Leitung? Eine Sternzacke!']]},
  {titel:'Harrys Sonntagslauf',ort:'20 km Richtung Attersee',held:'harald',art:'lauf',a:'Sprung',b:'Ducken',
   intro:[['harald','Sonntag ist Lauftag. 20 Kilometer, wie immer. Heute halt mit Hindernissen.'],
@@ -68,7 +73,7 @@ const STUFEN=[
   intro:[['wichtel','Was?! Sieben Zacken habt’s ihr schon? Die letzte kriegt ihr nie!'],
          ['tina','Der sitzt bei uns im Garten! Jetzt helfen wir alle zusammen.']],
   hilfe:[['A','Springen, bei Tina doppelt'],['B','Joni singt, Tina sprintet, Juli löscht, Harry wirft Zahnräder'],['↻','Mit „Wechseln“ die Figur tauschen']],
-  ziel:'Triff den Wichtel sechsmal, bis sein Grant weg ist.',
+  ziel:'Triff den Wichtel {viermal|sechsmal|achtmal}, bis sein Grant weg ist.',
   outro:[['wichtel','Is ja gut, i hör schon auf. I wollt doch nur … einmal mitfeiern.'],
          ['jonas','Warum sagst du das nicht gleich? Komm einfach mit!'],
          ['oma','Bei uns ist immer noch ein Platzerl frei. Heut ist Weihnachten, da gibt’s meinen Wildrehbraten! Und nachher einen Keks.'],

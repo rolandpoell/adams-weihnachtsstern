@@ -136,6 +136,15 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 @media (orientation:portrait) and (max-height:600px) and (min-width:430px){.brief{padding:9px}.brief .innen{padding:7px 8px}.brief h1{--k:1.7}.brief p{margin-top:4px}.brief .lieb{--k:1.35;display:flex;justify-content:center;gap:9px}.brief .lieb .px{margin:0}.brief .von br{display:none}.brief .von strong::after{content:': '}.brief .btn.arc{min-height:44px}}
 @media (orientation:landscape) and (max-height:420px){.brief .kopf,.brief .punkte{display:none}.brief h1{margin-top:0}}
 @media (orientation:portrait){#test.karte-an{top:auto;bottom:calc((env(safe-area-inset-bottom) + var(--frei,0px)) + 122px)}}
-.info h2{hyphens:auto;overflow-wrap:anywhere}.info>div{min-width:0}
+.info h2{hyphens:manual;overflow-wrap:break-word}.info>div{min-width:0}
 @media (max-width:359px){.info canvas{width:56px;height:56px}.info h2{font-size:16px}.info .btn,.skip.ab{min-height:44px;padding:0 12px;font-size:14px}}
 @media (orientation:portrait){.info .btn{min-height:60px;font-size:19px}}
+
+/* Auswahl der Schwierigkeit */
+.karte.wahl .reihe{flex-direction:column;gap:14px}
+.karte.wahl .btn{flex:none;padding:11px 14px 12px;line-height:1.25;background:#2f9e5f;color:#fff;box-shadow:0 5px 0 #17603a}
+.karte.wahl .btn:nth-child(2){background:var(--licht);color:#4a2a00;box-shadow:0 5px 0 #a35f08}
+.karte.wahl .btn:nth-child(3){background:#c22f45;box-shadow:0 5px 0 #741527}
+.karte.wahl b{display:block;font-size:21px}.karte.wahl small{display:block;font-size:14px;font-weight:600;margin-top:2px;text-wrap:balance}
+.menuefenster .reihe .btn:last-child{grid-column:1/-1}
+@media (orientation:landscape){.karte.wahl{max-width:660px;padding:16px}.karte.wahl .reihe{flex-direction:row;flex-wrap:nowrap;gap:10px}.karte.wahl .btn{flex:1 1 0;min-width:0;padding:10px 8px}}

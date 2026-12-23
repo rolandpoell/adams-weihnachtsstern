@@ -12,6 +12,8 @@ try{ST=Object.assign(ST,JSON.parse(localStorage.getItem('adam-stern')||'{}'));To
 const TEST=new URLSearchParams(location.search).has('test');
 if(TEST)ST={...LEER,lichter:{},mucki:{},frei:8,vorspann:1};
 const sichern=()=>{if(!TEST)try{localStorage.setItem('adam-stern',JSON.stringify(ST));localStorage.setItem('adam-ton',Ton.an?'1':'0')}catch(e){}};
+/* Schwierigkeit: 0 einfach, 1 mittel, 2 schwer */
+const SG=()=>ST.stufe??1,je=(...w)=>w[SG()],stufig=t=>t.replace(/\{([^|}]*)\|([^|}]*)\|([^}]*)\}/g,(_,...a)=>a[SG()]);
 const muckis=()=>Object.keys(ST.mucki).length;
 function muckiDa(nr){const neu=!ST.mucki[nr];ST.mucki[nr]=1;sichern();Ton.fx('miau');return neu?'Mucki '+muckis()+'/8 gefunden!':'Miau!'}
 const alleLichter=()=>Object.values(ST.lichter).reduce((a,b)=>a+b,0);
@@ -20,7 +22,7 @@ const alleLichter=()=>Object.values(ST.lichter).reduce((a,b)=>a+b,0);
 function groesse(){
   const w=innerWidth,h=innerHeight,sc=$('#screen'),quer=w>h;sc.style.flex='';sc.style.height='';
   if(app.classList.contains('play')&&!quer){const p=Math.min(h-215,w*256/240);sc.style.flex='none';sc.style.height=p+'px';VW=240;VH=Math.round(240*p/w)}
-  else if(quer){VH=208;VW=clamp(Math.round(208*w/h),260,480)}
+  else if(quer){VH=208;VW=clamp(Math.round(208*w/h),260,480);if(w/h<1.25)VH=Math.min(256,Math.round(260*h/w))}
   else{VW=240;VH=clamp(Math.round(240*h/w),256,573)}
   cv.width=VW;cv.height=VH;G.imageSmoothingEnabled=false;szene&&szene.groesse&&szene.groesse()}
 /* Blendet der Hoster unten ein Abzeichen ein, rückt die Bedienung darüber */
@@ -75,14 +77,16 @@ function fenster({bild:b,titel,text,extra='',knoepfe}){const f=el(`<div class="s
 function dialog(zeilen,fertig){let i=-1,txt='',n=0,uhr;pause=true;los();
   const d=el('<div class="dialog"><button class="btn klein zwei skip">Überspringen</button><div class="sprech"><i></i><div><strong></strong><p></p></div><button class="btn weiter">Weiter ▸</button></div></div>');
   const p=d.querySelector('p'),ende=()=>{clearInterval(uhr);leer();pause=false;fertig()};
-  const next=()=>{if(n<txt.length&&i>=0){n=txt.length;p.textContent=txt;return}if(++i>=zeilen.length)return ende();const[w,t]=zeilen[i];txt=t;n=0;d.querySelector('.sprech').firstChild.replaceWith(POR(w));
+  const next=()=>{if(n<txt.length&&i>=0){n=txt.length;p.textContent=txt;return}if(++i>=zeilen.length)return ende();const[w,t]=zeilen[i];txt=stufig(t);n=0;d.querySelector('.sprech').firstChild.replaceWith(POR(w));
     d.querySelector('strong').textContent=NAMEN[w];Ton.fx('klick');clearInterval(uhr);uhr=setInterval(()=>{n=Math.min(txt.length,n+1);p.textContent=txt.slice(0,n);if(n>=txt.length)clearInterval(uhr)},22)};
   d.weiter=next;d.onclick=e=>{e.target.closest('.skip')?ende():next()};zeige(d);next()}
 function pausieren(){if(!szene||!szene.spiel||pause||ui.children.length)return;pause=true;los();
-  menue([['Weiterspielen',()=>{leer();pause=false}],['Neu starten',()=>starte(szene.nr,true),1],['Zur Karte',()=>karte(),1]])}
+  menue([['Weiterspielen',()=>{leer();pause=false}],['Neu starten',()=>starte(szene.nr,true),1],['Zur Karte',()=>karte(),1]],()=>starte(szene.nr,true),()=>{leer();pause=false},'Die Station beginnt dann von vorne.')}
 /* Menü: im Spiel und auf der Landkarte gleich aufgebaut */
-function menue(oben){const ton=()=>Ton.an?'Ton: an':'Ton: aus';
-  fenster({titel:'Menü',text:PAUSE[Math.random()*PAUSE.length|0],knoepfe:[...oben,[ton(),k=>{Ton.an=!Ton.an;sichern();k.textContent=ton()},1],['Zum Start',()=>titel(),1]]}).firstChild.classList.add('menuefenster')}
+function menue(oben,neu,zurueck,hinweis){const ton=()=>Ton.an?'Ton: an':'Ton: aus';
+  fenster({titel:'Menü',text:PAUSE[Math.random()*PAUSE.length|0],knoepfe:[...oben,[ton(),k=>{Ton.an=!Ton.an;sichern();k.textContent=ton()},1],['Zum Start',()=>titel(),1],['Stufe: '+STUFE[SG()].n,()=>stufenwahl(a=>a?neu():zurueck(),hinweis),1]]}).firstChild.classList.add('menuefenster')}
+/* Auswahl Einfach, Mittel, Schwer. Meldet, ob sich etwas geändert hat. */
+function stufenwahl(fertig,hinweis,erst){const f=fenster({titel:erst?'Wie schwer soll’s sein?':'Schwierigkeit',text:hinweis||'Im Menü kannst du das jederzeit ändern.',knoepfe:STUFE.map((s,i)=>[`<b>${s.n}${!erst&&i==SG()?' ✓':''}</b><small>${s.t}</small>`,()=>{const alt=SG();ST.stufe=i;sichern();fertig(alt!=i)}])});f.firstChild.classList.add('wahl')}
 $('#pauseBtn').onclick=pausieren;
 
 /* Partikel */

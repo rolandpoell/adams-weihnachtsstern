@@ -5,15 +5,15 @@ function lichter3(g,n,x=6,y=4){for(let i=0;i<3;i++)g.drawImage(i<n?S.lat():S.lat
 /* ---------- Bühne der Zaubertiere: bewegte Bretter, der Vorhang steigt ---------- */
 const TIERE=[['schlange','Ssservus!'],['eule','Schuhuper!'],['igel','Stachelig gut!']];
 class Turm{
-  constructor(nr){this.nr=nr;this.spiel=true;this.halb=true;this.B=212;this.pl=[];this.tier=[];this.kr=[];this.bes=[];this.mu=null;const q=rnd(2027);let y=0,x=106;this.pl.push({x:0,y:0,w:212,gross:1});
+  constructor(nr){this.nr=nr;this.sg=SG();const br=je(10,0,-5),fv=je(.7,1,1.25);this.spiel=true;this.halb=true;this.B=212;this.pl=[];this.tier=[];this.kr=[];this.bes=[];this.mu=null;const q=rnd(2027);let y=0,x=106;this.pl.push({x:0,y:0,w:212,gross:1});
     for(let i=1;i<=54;i++){y-=i%12==0?46:38+Math.min(13,i*.3);if(i%12==0){this.pl.push({x:26,y,w:160,gross:1});x=106;continue}
-      let nx;do{nx=24+q()*164}while(Math.abs(nx-x)<28||Math.abs(nx-x)>92);x=nx;const w=i<12?46:i<24?42:38,p={x:clamp(x-w/2,2,210-w),y,w};
+      let nx;do{nx=24+q()*164}while(Math.abs(nx-x)<28||Math.abs(nx-x)>92);x=nx;const w=(i<12?46:i<24?42:38)+br,p={x:clamp(x-w/2,2,210-w),y,w};
       const ti=[9,27,46].indexOf(i),ruhig=ti>=0||i==30;
-      if(!ruhig&&i>2&&q()<(i<12?.55:.75)){p.r=20+q()*(i<12?18:40);p.v=.018+q()*.012+i*.0002;p.x0=clamp(p.x,p.r+2,210-w-p.r);p.ph=q()*6}
+      if(!ruhig&&i>2&&q()<(i<12?.55:.75)){p.r=20+q()*(i<12?18:40);p.v=(.018+q()*.012+i*.0002)*fv;p.x0=clamp(p.x,p.r+2,210-w-p.r);p.ph=q()*6}
       if(!ruhig&&i>7&&i%5==3)p.br=1;if(!p.br&&!p.r&&!ruhig&&i>4||i==20||i==42)p.feder=1;if(p.feder)p.br=0;this.pl.push(p);
       if(ti>=0){const t=TIERE[ti];this.tier.push({n:t[0],s:t[1],x:x+(x<106?44:-44),y:y-28})}
       if(i==30)this.mu={x:p.x+w/2,y:y-10};if(i==14||i==37)this.bes.push({x:p.x+w/2,y:y-22,p});
-      if([17,22,33,40,44,51].includes(i))this.kr.push({x:q()*180+16,y:y-20,v:(q()<.5?-1:1)*(.6+i*.012)})}
+      if(je([17,33,44],[17,22,33,40,44,51],[17,22,26,31,33,40,44,48,51]).includes(i))this.kr.push({x:q()*180+16,y:y-20,v:(q()<.5?-1:1)*(.6+i*.012)*fv})}
     this.top=y-52;this.pl.push({x:16,y:this.top,w:180,gross:1,ziel:1});this.p={x:101,y:-20,vx:0,vy:-6.2,dir:1,inv:0,flug:0};this.cy=0;this.cp=0;this.rast=0;this.gef=[];this.noten=0;
     this.no=this.pl.filter((p,i)=>i%2&&!p.gross).map(p=>({p,x:0,y:p.y-24}))}
   get unten(){return 44-VH}
@@ -33,7 +33,7 @@ class Turm{
     for(const k of this.kr){if(k.weg)continue;k.x+=k.v;if(k.x<8||k.x>this.B-8)k.v*=-1;if(!nah2(k.x,k.y,p.x+5,p.y+10,15,17))continue;
       if(p.flug||this.geist||(p.vy>0&&p.y+14<k.y)){k.weg=1;puff(k.x,k.y,'#566090',10,2);if(!p.flug)p.vy=-7;Ton.fx('stampf');wort('Kräh!',k.x,k.y-12)}else if(!p.inv){p.inv=70;p.kl=420;p.vy=Math.max(p.vy,2);p.vx=p.x<k.x?-2.4:2.4;Ton.fx('klein');wort('Huch, klein!',clamp(p.x,45,165),p.y-14,'#8fe3ff');brumm()}}
     // Kamera: folgt nach oben und steigt von selbst weiter
-    const f=clamp(p.y/this.top,0,1);if(this.rast)this.rast--;else if(p.y<-70||this.cy<this.unten-20)this.cy-=.26+f*.34;
+    const f=clamp(p.y/this.top,0,1);if(this.rast)this.rast--;else if(p.y<-70||this.cy<this.unten-20)this.cy-=(.26+f*.34)*[.6,1,1.35][this.sg];
     const zy=p.y-VH*.5;if(zy<this.cy)this.cy+=(zy-this.cy)*.13;this.cy=clamp(this.cy,this.top-VH*.55,this.unten);
     if(p.y>this.cy+VH+16){p.x=101;p.y=this.cp-22;p.vx=0;p.vy=-6;p.inv=60;this.rast=150;this.cy=Math.min(this.unten,this.cp-VH*.75);for(const b of this.pl)b.weg=0;Ton.fx('aua');wort(['Hoppala!','Der Vorhang war schneller!','Nochmal, Juli!'][T%3],106,this.cp-50,'#ff9fb0')}}
   male(g){const cy=Math.round(this.cy),ox=Math.round((VW-this.B)/2),p=this.p,fort=clamp((this.cy-this.unten)/(this.top-VH*.55-this.unten),0,1);
@@ -59,17 +59,17 @@ class Turm{
 /* ---------- Petri Heil, Harry! ---------- */
 const FISCHE={rein:['Reinanke',1,12],saib:['Saibling',2,12],hecht:['Hecht',4,17],gold:['Goldfisch',6,12],stiefel:['Gummistiefel',0,10],hose:['Wichtel-Unterhose',0,11],herbert:['HERBERT!',22,24]};
 class Fischen{
-  constructor(nr){this.nr=nr;this.spiel=true;this.halb=true;this.B=240;this.wurf=0;this.lat=0;this.kg=0;this.cy=-VH*.62;this.neu()}
+  constructor(nr){this.nr=nr;this.sg=SG();this.fl=je(.7,1,1.3);this.spiel=true;this.halb=true;this.B=240;this.wurf=0;this.lat=0;this.kg=0;this.cy=-VH*.62;this.neu()}
   neu(){const q=rnd(501+this.wurf*77);this.D=[620,1000,1400][this.wurf];this.h={x:120,y:-10,vx:0};this.fang=[];this.ph='start';this.t=0;this.f=[];
-    for(let y=80;y<this.D-20;y+=[33,29,26][this.wurf]){const r=q();let a=y>850&&r<.16?'gold':y>560&&r<.42?'hecht':y>260&&r<.68?'saib':'rein';if(q()<.07)a=q()<.5?'stiefel':'hose';this.f.push({a,x:20+q()*200,y:y+q()*8,v:(q()<.5?-1:1)*(a=='stiefel'||a=='hose'?.12:.35+q()*.5+this.wurf*.12)})}
+    for(let y=80;y<this.D-20;y+=[33,29,26][this.wurf]*[1.3,1,.92][this.sg]){const r=q();let a=y>850&&r<.16?'gold':y>560&&r<.42?'hecht':y>260&&r<.68?'saib':'rein';if(q()<.07)a=q()<.5?'stiefel':'hose';this.f.push({a,x:20+q()*200,y:y+q()*8,v:(q()<.5?-1:1)*(a=='stiefel'||a=='hose'?.12:.35+q()*.5+this.wurf*.12)*this.fl})}
     const l=[400,780,1200][this.wurf];this.f=this.f.filter(f=>Math.abs(f.y-l)>16);this.lt={x:50+q()*140,y:l};if(this.wurf==2)this.f.push({a:'herbert',x:70,y:1345,v:.5})}
   sag(t){this.sp=t;this.spT=130}
   schritt(){pSchritt();const h=this.h;this.t++;if(this.spT)this.spT--;
     for(const f of this.f)if(!f.da){f.x+=f.v;const w=FISCHE[f.a][2];if(f.x<w||f.x>this.B-w){f.v*=-1;f.x=clamp(f.x,w,this.B-w)}}
     if(this.ph=='start'){if(this.t==1)this.sag(['Ruhig jetzt …','Tiefer hinunter!','Jetzt hol ich mir Herbert!'][this.wurf]);if(this.t>75){this.ph='ab';h.y=2;Ton.fx('platsch');puff(h.x,0,'#cfeeff',12,2)}}
     else if(this.ph=='ab'||this.ph=='auf'){const ax=K.r-K.l;h.vx=clamp(h.vx+ax*.28,-2.9,2.9);if(!ax)h.vx*=.84;h.x=clamp(h.x+h.vx,6,this.B-6);
-      h.y+=this.ph=='ab'?(K.a||K.d?3.2:2):-(K.a||K.u?2.6:1.7);if(T%9==0)PT.push({x:h.x,y:h.y,vx:0,vy:-.7,g:0,c:'#bfe8ff90',t:26});
-      if(this.lt&&nah2(this.lt.x,this.lt.y,h.x,h.y,15,16)){this.lat++;Ton.fx('lat');puff(h.x,h.y,'#ffd76a',18,2.2);wort('Laterne '+this.lat+'/3',clamp(h.x,50,190),h.y-16,'#ffd76a');this.lt=null}
+      h.y+=this.ph=='ab'?(K.a||K.d?3.2:2)*[.85,1,1.2][this.sg]:-(K.a||K.u?2.6:1.7);if(T%9==0)PT.push({x:h.x,y:h.y,vx:0,vy:-.7,g:0,c:'#bfe8ff90',t:26});
+      if(this.lt&&nah2(this.lt.x,this.lt.y,h.x,h.y,[19,15,14][this.sg],16)){this.lat++;Ton.fx('lat');puff(h.x,h.y,'#ffd76a',18,2.2);wort('Laterne '+this.lat+'/3',clamp(h.x,50,190),h.y-16,'#ffd76a');this.lt=null}
       for(const f of this.f){if(f.da||!nah2(f.x,f.y,h.x,h.y,FISCHE[f.a][2]+1,f.a=='herbert'?14:9))continue;if(this.ph=='ab'&&this.geist)continue;if(this.fang.length>=12)continue;
         f.da=1;this.fang.push(f);const N=FISCHE[f.a];wort(N[0],clamp(h.x,60,180),h.y-12,N[1]>3?'#ffd76a':'#fff');Ton.fx(f.a=='herbert'?'sieg':N[1]?'muenze':'bumm');if(f.a=='herbert'){puff(h.x,h.y,'#ffd76a',40,3);brumm()}
         if(this.ph=='ab'){this.ph='auf';this.sag('Angebissen! Rauf damit!')}}
@@ -102,7 +102,7 @@ class Fischen{
 const FOLGE=['julian','tina','harald','oma','mucki','emil','marlena','roland','daniela','schlange','eule','igel'];
 const RUFE={julian:'Juhuuu!',tina:'Rücken gerade!',harald:'Schneller!',oma:'Vorsichtig, Kinder!',mucki:'Miau?!',emil:'Hallo Joni!',marlena:'Huiii!',roland:'Grüß euch!',daniela:'Alle festhalten!',schlange:'Ssssehr glatt!',eule:'Schuhu!',igel:'Achtung, spitz!'};
 class Eis{
-  constructor(nr){this.nr=nr;this.spiel=true;this.wisch=true;this.n=14;this.m=clamp(Math.floor((VH-40)/16),9,14);this.s=[];this.stein=[];this.crash=0;this.t=0;this.takt=13;this.kekse=0;this.reset();this.neu();this.sp='Los geht’s!';this.spT=90}
+  constructor(nr){this.nr=nr;this.sg=SG();this.spiel=true;this.wisch=true;this.n=14;this.m=clamp(Math.floor((VH-40)/16),9,14);this.s=[];this.stein=[];this.crash=0;this.t=0;this.takt=je(16,13,10);this.kekse=0;this.reset();this.neu();this.sp='Los geht’s!';this.spT=90}
   reset(){this.k=[3,this.m>>1];this.d=[1,0];this.qu=[];this.spur=Array.from({length:16},()=>[...this.k]);this.schutz=this.s.length+3;this.start=45;this.t=0}
   belegt(x,y){return this.stein.some(a=>a[0]==x&&a[1]==y)||this.spur.slice(0,this.s.length+2).some(a=>a[0]==x&&a[1]==y)}
   frei(rand=1){let x,y,v=0;do{x=rand+Math.random()*(this.n-2*rand)|0;y=rand+Math.random()*(this.m-2*rand)|0}while(++v<300&&(this.belegt(x,y)||this.z&&this.z[0]==x&&this.z[1]==y||Math.abs(x-this.k[0])+Math.abs(y-this.k[1])<4||y==this.m>>1&&x<8&&rand>1));return[x,y]}
@@ -114,8 +114,8 @@ class Eis{
     if(x<0||y<0||x>=this.n||y>=this.m||this.stein.some(a=>a[0]==x&&a[1]==y)||!this.schutz&&this.spur.slice(0,this.s.length).some(a=>a[0]==x&&a[1]==y)){this.crash++;this.sturz=60;this.s.splice(-2);this.takt=this.tempo();Ton.fx('bumm');brumm();puff(this.k[0]*16+8,this.k[1]*16+8,'#fff',26,2.6);this.sp=['Rumms!','Bremsen, bremsen!','Wer hat da gestreut?','Aua, mein Popo!'][this.crash%4];this.spT=90;return}
     if(this.schutz)this.schutz--;this.k=[x,y];this.spur.unshift([x,y]);this.spur.length=18;
     if(x==this.z[0]&&y==this.z[1]){const w=FOLGE[this.s.length];this.s.push(w);this.sp=RUFE[w];this.spT=80;Ton.fx(w=='mucki'?'miau':'lat');puff(x*16+8,y*16+8,'#ffd76a',14,2);this.takt=this.tempo();
-      if(this.s.length>=12){this.ende=1;this.z=[-9,-9];Ton.spiel('');Ton.fx('sieg');return}this.neu();if([3,6,9].includes(this.s.length)&&this.stein.length<this.s.length/3)this.stein.push(this.frei(2))}}
-  tempo(){return Math.max(8,13-Math.floor(this.s.length*.42))}
+      if(this.s.length>=12){this.ende=1;this.z=[-9,-9];Ton.spiel('');Ton.fx('sieg');return}this.neu();if([[5,9],[3,6,9],[2,4,6,8,10]][this.sg].includes(this.s.length)&&this.stein.length<this.s.length/[4.5,3,2][this.sg])this.stein.push(this.frei(2))}}
+  tempo(){return Math.max([11,8,6][this.sg],[16,13,10][this.sg]-Math.floor(this.s.length*.42))}
   licht(){return this.crash<2?3:this.crash<4?2:1}
   male(g){const w=this.n*16,h=this.m*16,k=Math.min(1,(VH-36)/(h+6),VW/(w+12));cover(g,'titel',VW,VH,VW>VH?.62:.8);g.fillStyle='#0f163880';g.fillRect(0,0,VW,VH);
     g.save();g.translate(Math.round((VW-w*k)/2),Math.round(28+(VH-28-h*k)/2));g.scale(k,k);
@@ -136,7 +136,7 @@ function sprechblaseIn(g,t,x,y,w){const a=VW;VW=w;sprechblase(g,t,x,y);VW=a}
 
 /* ---------- Mucki-Dienst ---------- */
 class MuckiDienst{
-  constructor(nr){this.nr=nr;this.spiel=true;this.B=Math.min(VW,300);this.zeit=3600;this.px=this.B/2;this.vx=0;this.dir=1;this.f=[];this.w=[];this.m={x:60,z:150,s:'geh',t:0,d:1};this.hunger=25;this.fad=0;this.kaputt=0;this.gef=0;this.cd=0;this.sp='Miau!';this.spT=80}
+  constructor(nr){this.nr=nr;this.sg=SG();this.fl=je(.78,1,1.25);this.spiel=true;this.B=Math.min(VW,300);this.zeit=3600;this.px=this.B/2;this.vx=0;this.dir=1;this.f=[];this.w=[];this.m={x:60,z:150,s:'geh',t:0,d:1};this.hunger=25;this.fad=0;this.kaputt=0;this.gef=0;this.cd=0;this.sp='Miau!';this.spT=80}
   groesse(){const b=Math.min(VW,300);if(this.B&&b!=this.B){const k=b/this.B;this.B=b;this.px*=k;this.m.x*=k;this.m.z*=k;for(const f of this.f)f.x*=k}}
   get ry(){return Math.round(VH*.32)}get by(){return VH-12}
   licht(){return this.kaputt<=2?3:this.kaputt<=6?2:1}
@@ -145,13 +145,13 @@ class MuckiDienst{
   schritt(){pSchritt();const m=this.m,fo=1-this.zeit/3600;if(this.spT)this.spT--;
     if(this.ende){if(++this.ende>150){this.ende=-1;fertigStufe(this.nr,this.licht(),this.gef)}return}
     const ax=K.r-K.l;this.vx=clamp(this.vx+ax*.4,-3,3);if(!ax)this.vx*=.7;else this.dir=ax;this.px=clamp(this.px+this.vx,14,this.B-14);
-    this.hunger=Math.min(100,this.hunger+.085);this.fad=Math.min(100,this.fad+.06);if(this.cd)this.cd--;
+    this.hunger=Math.min(100,this.hunger+.085*this.fl);this.fad=Math.min(100,this.fad+.06*this.fl);if(this.cd)this.cd--;
     if(!this.cd&&(H.a||H.b)){this.w.push({x:this.px,y:this.by-30,vy:-6.2,k:H.a?'leckerli':'wolle'});this.cd=26;Ton.fx('sprung')}
     for(let i=this.w.length;i--;){const w=this.w[i];w.y+=w.vy;w.vy=Math.max(-6.2,w.vy);if(w.y<this.ry-4){this.w.splice(i,1);if(Math.abs(w.x-m.x)<30){const a=w.k=='leckerli';if(this[a?'hunger':'fad']>40){this[a?'hunger':'fad']=0;m.s=a?'friss':'spiel';m.t=a?120:170;this.sag(a?'Schmatz!':'Schnurrrr!');Ton.fx('miau');puff(m.x,this.ry-18,'#ff9fb0',12,1.6)}else this.sag(a?'Bin satt!':'Später!')}else puff(w.x,this.ry,'#fff',5)}}
-    if(m.s=='geh'){const v=(1+fo*.8)*(this.hunger>=100||this.fad>=100?1.5:1);m.d=Math.sign(m.z-m.x)||1;m.x+=m.d*v;if(Math.abs(m.z-m.x)<2){m.s='schubs';m.t=0}}
+    if(m.s=='geh'){const v=this.fl*(1+fo*.8)*(this.hunger>=100||this.fad>=100?1.5:1);m.d=Math.sign(m.z-m.x)||1;m.x+=m.d*v;if(Math.abs(m.z-m.x)<2){m.s='schubs';m.t=0}}
     else if(m.s=='schubs'){m.t++;if(m.t==20){this.schubs(clamp(m.x+m.d*12,14,this.B-14));if(this.hunger>=100||this.fad>=100){this.schubs(clamp(m.x-m.d*26,14,this.B-14));this.sag('MIAUUU!')}}if(m.t>34-fo*10)this.neuZiel()}
     else if(--m.t<=0)this.neuZiel();
-    for(let i=this.f.length;i--;){const f=this.f[i];f.vy=Math.min(1.75+fo*.8,f.vy+.035);f.y+=f.vy;f.d+=.05;
+    for(let i=this.f.length;i--;){const f=this.f[i];f.vy=Math.min((1.75+fo*.8)*this.fl,f.vy+.035);f.y+=f.vy;f.d+=.05;
       if(f.y>this.by-34&&f.y<this.by-18&&Math.abs(f.x-this.px)<21){this.f.splice(i,1);this.gef++;Ton.fx('muenze');puff(f.x,f.y,'#ffd76a',7);if(this.gef%10==0)wort('Super, Juli!',f.x,f.y-14,'#ffd76a')}
       else if(f.y>this.by-6){this.f.splice(i,1);if(!this.geist)this.kaputt++;Ton.fx('kiste');puff(f.x,this.by-4,['#ff5470','#ffc94a','#8fe3ff','#8fc7ff','#fff'][f.k],14,2.2);wort(['Klirr!','Ups!','Oje, die Vase!','Schnell wegkehren!'][Math.random()*4|0],f.x,this.by-30,'#ff9fb0');brumm()}}
     if(--this.zeit<=0){this.ende=1;this.f=[];m.s='brav';Ton.spiel('');Ton.fx('sieg')}}
