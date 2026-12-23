@@ -2,4 +2,4 @@
 
 Ein kleines Weihnachtsspiel fürs Handy, im Browser spielbar.
 
-Spielen: https://rolandpoell.github.io/weihnachtsstern-abenteuer/
+Spielen: https://rolandpoell.github.io/adams-weihnachtsstern/
