@@ -25,6 +25,7 @@ const Ton={ac:null,an:true,lied:null,i:0,t:0,bi:0,bt:0,
   while(this.bt<this.t-.001){const n=L.b[this.bi%L.b.length];this.piep(hz(n+(this.bi%2&&!L.soft?'3':'2')),s*.7,'triangle',.15,this.bt);this.bt+=s;this.bi++;}
   if(!this.i){this.bt=this.t;this.bi=0}},
  fx(n){const a=this.ac;if(!a)return;const t=a.currentTime,p=(f,d,ty,v,o=0,f2)=>this.piep(f,d,ty,v,t+o,f2);
+  if(n=='aus'){[523,494,440,392,330,262].forEach((f,i)=>p(f,.16,'square',.09,i*.15));return p(196,.5,'triangle',.16,.92,98)}
   ({sprung:()=>p(260,.16,'square',.07,0,620),muenze:()=>{p(988,.07,'square',.07);p(1319,.2,'square',.07,.07)},stampf:()=>p(300,.14,'square',.12,0,90),aua:()=>p(320,.35,'sawtooth',.12,0,80),
    lat:()=>[659,784,988,1319].forEach((f,i)=>p(f,.16,'square',.08,i*.07)),klick:()=>p(700,.05,'square',.06),dreh:()=>p(420,.07,'triangle',.2,0,640),zu:()=>p(170,.1,'square',.1,0,110),wasser:()=>p(900+Math.random()*500,.05,'sine',.05,0,400),zisch:()=>p(1400,.25,'sawtooth',.04,0,200),kiste:()=>{p(180,.12,'sawtooth',.13,0,60);p(520,.06,'square',.05)},dash:()=>p(200,.2,'sawtooth',.07,0,900),gross:()=>[392,523,659,784,1047].forEach((f,i)=>p(f,.12,'square',.09,i*.055,f*1.12)),klein:()=>[659,494,370,247].forEach((f,i)=>p(f,.11,'square',.11,i*.06,f*.8)),extra:()=>[523,784,659,988,1319].forEach((f,i)=>p(f,.12,'triangle',.2,i*.06)),
    feder:()=>p(220,.3,'square',.09,0,1100),

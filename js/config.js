@@ -9,9 +9,9 @@ const ABSCHLUSS={
   mit:'Roland, Daniela, Emil und Marlena'
 };
 const STUFE=[
- {n:'Einfach',t:'Gemütlich, mit weniger Gegnern. Hinunterfallen kostet nichts.'},
+ {n:'Einfach',t:'Gemütlich, mit weniger Gegnern. Hier kommt jeder bis zum Schluss.'},
  {n:'Mittel',t:'Das normale Abenteuer für die ganze Familie.'},
- {n:'Schwer',t:'Flotter und voller Grantler. Du startest klein und holst rote Sterne.'}
+ {n:'Schwer',t:'Flott und knifflig. Sind die Herzen weg, beginnt die Station von vorne.'}
 ];
 const VORSPANN=[
  ['oma','Kinder, kommt schnell! Der große Weihnachtsstern ist vom Baum verschwunden!'],
@@ -28,6 +28,7 @@ const STUFEN=[
          ['oma','Dann sing ihnen was vor, Joni. Du hast im Gesangskurs so fleißig geübt!']],
   hilfe:[['◀ ▶','Laufen'],['A','Springen, länger halten = höher'],['B','Singen: Deine Noten verzaubern Grantler'],['▣','Hüpf von unten gegen Packerl: Schnitzel macht groß, Knödel riesig!']],
   ziel:'Finde 3 Laternen und am Ende die Sternzacke.',
+  schwer:'3 Herzen für die ganze Station. Sind sie weg, geht es von vorne los!',
   outro:[['jonas','Die erste Zacke! Und die Schneebälle summen jetzt den Refrain.']]},
  {titel:'Schwauna-Omas Keksblech',ort:'Schwanenstadt',held:'oma',art:'keks',a:'Drehen',b:'Fallen',
   intro:[['oma','So, meine Lieben, von der Schule abgeholt seid ihr. Zuerst die Hausübung, dann die Kekse!'],
@@ -36,6 +37,7 @@ const STUFEN=[
          ['oma','Schlichtet mir {vier|sechs|acht} volle Reihen. In einem Keks steckt eine Zacke!']],
   hilfe:[['◀ ▶','Kekse verschieben'],['▼','Schneller sinken'],['A','Kekse drehen'],['B','Fallen lassen']],
   ziel:'Fülle {4|6|8} Reihen. Läuft das Blech über, räumt die Schwauna-Oma auf.',
+  schwer:'Einmal räumt die Oma auf. Läuft das Blech noch einmal über, ist Schluss!',
   outro:[['oma','Sauber geschlichtet! Und da, im Vanillekipferl: eine Zacke!'],
          ['oma','Und jetzt setzt euch her. Es gibt Suppe mit Palatschinken drin, dann Schnitzel, und ein Kuchen zum Mitnehmen ist auch schon eingepackt.']]},
  {titel:'Hochbetrieb beim Tischler',ort:'Tinas Tischlerei',held:'tina',art:'holz',a:'Doppelsprung',b:'Sprint',
@@ -43,24 +45,28 @@ const STUFEN=[
          ['tina','Gut, dass ich so viel trainiert hab. Aufwärmen brauch ich mich nicht mehr!']],
   hilfe:[['A','Springen, in der Luft noch einmal'],['B','Sprint: kracht durch Holzkisten']],
   ziel:'Achtung vor den Sägeblättern!',
+  schwer:'3 Herzen für die ganze Station. Sind sie weg, geht es von vorne los!',
   outro:[['tina','Zacke gefunden, Werkstatt gerettet. Die Ablage mach ich im neuen Jahr.']]},
  {titel:'Das Rohr-Rätsel',ort:'Lehrwerkstatt Lenzing',held:'harald',art:'rohr',
   intro:[['harald','So, liebe Lehrlinge, heute wird’s praktisch. Der Wichtel hat uns die Rohre verdreht!'],
          ['harald','Merkt euch: Erst schauen, dann schrauben.']],
   hilfe:[['Tipp','Rohr antippen und drehen'],['➜','Links hinein, rechts hinaus']],
   ziel:'Drei Leitungen. Für jede unter {90|60|45} Sekunden gibt es ein Licht.',
+  schwer:'Nach 90 Sekunden pro Leitung platzt das Rohr!',
   outro:[['harald','Alles dicht! Und was kommt da aus der Leitung? Eine Sternzacke!']]},
  {titel:'Harrys Sonntagslauf',ort:'20 km Richtung Attersee',held:'harald',art:'lauf',a:'Sprung',b:'Ducken',
   intro:[['harald','Sonntag ist Lauftag. 20 Kilometer, wie immer. Heute halt mit Hindernissen.'],
          ['tina','Ich lauf mit! Also, am Laufband. Da ist es wärmer.']],
   hilfe:[['A','Über Hindernisse springen'],['B','Unter Ästen ducken (halten)']],
   ziel:'Harry läuft von selbst. Schnapp dir 3 Laternen!',
+  schwer:'3 Herzen für die ganze Station. Sind sie weg, geht es von vorne los!',
   outro:[['harald','20 Kilometer! Und die Zacke ist im Ziel gelegen. Jetzt hab ich mir einen Keks verdient.']]},
  {titel:'Feuerwehr im Einsatz',ort:'Über den Dächern',held:'julian',art:'dach',a:'Sprung',b:'Wasser',
   intro:[['julian','Tatü tata! Auf den Dächern tanzen die Funken vom Wichtel!'],
          ['julian','Kinderfeuerwehr ist da. Wasser marsch!']],
   hilfe:[['A','Springen'],['B','Wasser marsch! (halten)']],
   ziel:'Auf Funken kannst du nicht springen. Lösche sie!',
+  schwer:'3 Herzen für die ganze Station. Sind sie weg, geht es von vorne los!',
   outro:[['julian','Brand aus! Und in der Glut hat die Zacke gefunkelt.']]},
  {titel:'Die Bühne der Zaubertiere',ort:'Im Theater',held:'julian',art:'turm',
   intro:[['julian','Meine Musical-Bühne! Gleich geht der Vorhang auf, aber die magischen Tiere sind weg!'],
@@ -68,12 +74,14 @@ const STUFEN=[
          ['julian','Besen, Brille, Mikrofon. Ich hol euch da runter!']],
   hilfe:[['◀ ▶','Lenken, Juli hüpft von selbst'],['⇧','Der Vorhang steigt. Bleib nicht stehen!'],['!','Rissige Bretter halten nur einmal']],
   ziel:'Hüpf nach oben und rette Schlange, Eule und Igel. Links hinaus kommt man rechts herein.',
+  schwer:'3 Versuche. Dann fällt der Vorhang!',
   outro:[['schlange','Ssssuper, Juli! Jedes Kind braucht ein magisches Tier. Ich bleib bei dir!'],['julian','Eine Schlange, die redet! Vorhang auf und Applaus!']]},
  {titel:'Der Grantlwichtel',ort:'Daheim bei Familie Adam',held:'jonas',art:'heim',a:'Sprung',b:'Können',
   intro:[['wichtel','Was?! Sieben Zacken habt’s ihr schon? Die letzte kriegt ihr nie!'],
          ['tina','Der sitzt bei uns im Garten! Jetzt helfen wir alle zusammen.']],
   hilfe:[['A','Springen, bei Tina doppelt'],['B','Joni singt, Tina sprintet, Juli löscht, Harry wirft Zahnräder'],['↻','Mit „Wechseln“ die Figur tauschen']],
   ziel:'Triff den Wichtel {viermal|sechsmal|achtmal}, bis sein Grant weg ist.',
+  schwer:'3 Herzen für die ganze Station. Sind sie weg, geht es von vorne los!',
   outro:[['wichtel','Is ja gut, i hör schon auf. I wollt doch nur … einmal mitfeiern.'],
          ['jonas','Warum sagst du das nicht gleich? Komm einfach mit!'],
          ['oma','Bei uns ist immer noch ein Platzerl frei. Heut ist Weihnachten, da gibt’s meinen Wildrehbraten! Und nachher einen Keks.'],
@@ -84,19 +92,23 @@ const STUFEN=[
          ['julian','Ich hol den Korb. Ganz schnell!']],
   hilfe:[['◀ ▶','Mit dem Korb laufen und auffangen'],['A','Leckerli werfen, wenn Mucki hungrig ist'],['B','Wolle werfen, wenn ihm fad ist']],
   ziel:'Halte durch, bis die Schwauna-Oma zurück ist. Stell dich zum Werfen unter Mucki.',
+  schwer:'Gehen 7 Sachen kaputt, ist Schluss!',
   outro:[['oma','So, da bin ich wieder! War er brav, mein Mucki?'],['mucki','Schnurrrr. (Ich war ein Engel.)'],['oma','Dann gibt’s jetzt Schnitzel für alle. Und Mucki kriegt natürlich auch ein Stückerl.']]},
  {titel:'Petri Heil, Harry!',ort:'Zusatzspiel am Attersee',held:'harald',art:'fisch',bonus:1,ab:4,
   intro:[['harald','Endlich fischen! Nur ich, der See und absolute Ruhe.'],['tina','Aber nicht wieder erzählen, er war sooo groß und ist dir ausgekommen!'],
          ['harald','Ganz unten wohnt der alte Hecht Herbert. Heuer erwisch ich ihn!']],
   hilfe:[['◀ ▶','Den Haken lenken'],['▼','Beim Sinken den Fischen ausweichen'],['▲','Beim Einholen alles mitnehmen']],
   ziel:'Drei Würfe. In jeder Tiefe leuchtet eine Laterne.',
+  schwer:'Du brauchst mindestens 40 kg Fang!',
   outro:[['harald','Und wenn ich’s euch sag: Er war SOOO groß!'],['oma','Bring ihn her, den panier ich dir.']]},
  {titel:'Adam-Schlange am Eis',ort:'Zusatzspiel am Eislaufplatz',held:'jonas',art:'eis',bonus:1,ab:6,
   intro:[['jonas','Eislaufen! Und wir machen die längste Menschenschlange von ganz Oberösterreich.'],['tina','Alle an den Händen halten. Und nicht in die Bande fahren, bitte!']],
   hilfe:[['✥','In vier Richtungen lenken oder am Eis wischen'],['!','Nicht in Bande, Schneemänner oder die eigene Schlange']],
   ziel:'Hol alle 12 aufs Eis. Joni fährt voran!',
+  schwer:'Beim dritten Sturz ist Schluss!',
   outro:[['jonas','Zwölf auf einen Streich! Sogar der Mucki ist mitgerutscht.'],['mucki','Miau. (Nie wieder. Pfoten kalt.)']]}
 ];
+const VERLOREN=['Hehehe! Erwischt!','Der Grantlwichtel lacht!','Knapp daneben!','Autsch! Das war’s.'];
 const PAUSE=['Trink einen Schluck Punsch. Kinderpunsch, eh klar.','Kurz strecken! Tina macht derweil 40 Kniebeugen.','Die Schwauna-Oma fragt, ob du eh was gegessen hast.','Harry ist inzwischen zwei Kilometer weiter.','Mucki hat sich auf die Tastatur gelegt.','Joni sagt: nur noch ein Level!','Juli prüft, ob der Christbaum gelöscht werden muss.'];
 const KUCHEN=['Die Schwauna-Oma packt dir ein Stück Kuchen ein.','Schwauna-Oma: „Magst noch ein Schnitzel? Bist ja ganz dünn!“','Schwauna-Oma: „Zuerst ein Supperl mit Palatschinken, dann geht’s weiter!“','Mucki schnurrt anerkennend.','Harry ist die Strecke gleich noch einmal gelaufen.','Tina hat dir eine Urkunde ausgedruckt. In dreifacher Ausfertigung.','Joni singt dir ein Ständchen.','Juli hält zur Feier den Schlauch hoch. Zugedreht, zum Glück.'];
 /* Sprüche, wenn man auf der Startseite auf die Figuren tippt */

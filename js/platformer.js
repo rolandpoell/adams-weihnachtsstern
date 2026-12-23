@@ -53,7 +53,7 @@ class Lauf{
   constructor(nr){const s=STUFEN[nr];this.nr=nr;this.s=s;this.welt=s.art;this.W=WELT[s.art];this.spiel=true;
     this.sg=SG();this.fl=je(.7,1,1.4);const b=LEVEL[s.art]();besetzen(b,this.sg);this.b=b;this.g=b.g;this.w=b.w;this.e=b.e;this.sch=[];
     this.wer=s.held;this.opt=s.art=='dach'?'fw':s.art=='heim'?'xm':'';this.p={x:36,y:13*16-20,w:10,h:20,vx:0,vy:0,dir:1,boden:0,coy:0,puf:0,inv:0,dop:0,dash:0,dcd:0,akt:0,anim:0,herz:3,gr:1,soll:1,wandel:0,flott:0,hopp:0};
-    /* cp und sicher merken sich die Fußhöhe, weil die Figur verschieden groß sein kann */if(this.sg==2){[this.p.w,this.p.h]=GROESSE[0];this.p.y=13*16-14;this.p.gr=this.p.soll=0}this.bonus=25;this.cp={x:36,y:13*16};this.sicher={...this.cp};this.lat=0;this.kekse=0;this.cx=0;this.cy=0;this.ruck=0;this.chef=null;this.ende=0;this.tode=0}
+    /* cp und sicher merken sich die Fußhöhe, weil die Figur verschieden groß sein kann */if(this.sg==2){[this.p.w,this.p.h]=GROESSE[0];this.p.y=13*16-14;this.p.gr=this.p.soll=0}this.bonus=this.eh=this.sg==2?50:25;this.cp={x:36,y:13*16};this.sicher={...this.cp};this.lat=0;this.kekse=0;this.cx=0;this.cy=0;this.ruck=0;this.chef=null;this.ende=0;this.tode=0}
   at(c,r){if(c<0||c>=this.w)return 2;if(r<0||r>15)return 0;return this.g[r*this.w+c]}
   fest(t){return t==1||t==2||t==4||t==5||t==6}
   wechsel(){const r=['jonas','tina','julian','harald'];this.wer=r[(r.indexOf(this.wer)+1)%4];Ton.fx('dreh');puff(this.p.x+5,this.p.y+10,'#ffc94a',10);wort(NAMEN[this.wer],this.p.x+5,this.p.y-12,'#ffc94a');this.p.dash=0}
@@ -72,13 +72,13 @@ class Lauf{
   aua(dir){const p=this.p;if(p.inv||this.ende||p.stark||this.geist)return;p.inv=[160,100,85][this.sg];p.vy=-3.6;p.vx=dir*2.4;p.dash=0;this.ruck=8;brumm();
     if(p.gr>0){this.wachse(p.gr-1);wort(p.gr?'Uff!':['Huch, klein!','Geschrumpft!','Mini-'+NAMEN[this.wer]+'!'][T%3],p.x+5,p.y-10,'#8fe3ff');return}
     p.herz--;Ton.fx('aua');if(p.herz<=0)this.zurueck()}
-  zurueck(){const p=this.p;const n=this.sg==2?0:1;p.herz=3;[p.w,p.h]=GROESSE[n];p.gr=p.soll=n;p.wandel=p.flott=p.hopp=0;p.x=this.cp.x;p.y=this.cp.y-p.h;p.vx=p.vy=0;p.inv=100;this.tode++;wort('Nochmal!',p.x+5,p.y-10,'#ffc94a')}
+  zurueck(){const p=this.p;if(this.sg==2)return scheitern(this,'Alle Herzen weg! Du hast '+clamp(Math.round(p.x/(this.w*16)*100),1,99)+' % geschafft.');const n=1;p.herz=3;[p.w,p.h]=GROESSE[n];p.gr=p.soll=n;p.wandel=p.flott=p.hopp=0;p.x=this.cp.x;p.y=this.cp.y-p.h;p.vx=p.vy=0;p.inv=100;this.tode++;if(!this.sg){p.stark=480;p.kraft='suppe'}wort(this.sg?'Nochmal!':'Omas Suppe hilft!',p.x+5,p.y-10,'#ffc94a')}
   gut(e){e.weg=40;puff(e.x+e.w/2,e.y+e.h/2,'#ffd76a',7);this.kekse++}
   schritt(){const p=this.p;
     if(this.ende){if(++this.ende>90){this.ende=-1;fertigStufe(this.nr,this.lat,this.kekse)}pSchritt();p.vy=Math.min(6,p.vy+.4);if(this.schiebY(p,p.vy))p.vy=0;return}
     if(p.wandel){p.wandel--;pSchritt();this.kamera();return}if(p.soll!=p.gr&&T%6==0)this.wachse(p.soll);
     if(this.geist)return this.flug();if(p.stark)p.stark--;if(p.flott)p.flott--;if(p.hopp)p.hopp--;
-    if(this.kekse>=this.bonus){this.bonus+=25;const n=this.W.koin=='note'?'Noten':'Kekse';if(p.herz<3){p.herz++;wort(this.bonus-25+' '+n+': + Herz',p.x+5,p.y-14,'#ff9fb0');Ton.fx('lat')}else if(!p.gr){this.wachse(1);wort(this.bonus-25+' '+n+'!',p.x+5,p.y-14,'#ffd76a')}}
+    if(this.kekse>=this.bonus){const zahl=this.bonus;this.bonus+=this.eh;const n=this.W.koin=='note'?'Noten':'Kekse';if(p.herz<3){p.herz++;wort(zahl+' '+n+': + Herz',p.x+5,p.y-14,'#ff9fb0');Ton.fx('lat')}else if(!p.gr){this.wachse(1);wort(zahl+' '+n+'!',p.x+5,p.y-14,'#ffd76a')}}
     // Beim Herumstehen wird es lustig
     if(K.l||K.r||K.a||K.b||!p.boden||p.inv){p.still=0}else if(++p.still>280&&p.still%420==290){const L={jonas:['Nur noch ein Level …','Hab ich gespeichert?'],tina:['Stillstehen? Nie!','Noch 20 Kniebeugen!'],julian:['Wo brennt’s?','Warum gehen wir nicht weiter?'],harald:['Ich lauf mich warm.','Beißt heut was an?']}[this.wer];this.sp=L[(p.still/420|0)%2];this.spT=170}if(this.spT&&(--this.spT,p.still<200))this.spT=0;
     // Laufen
@@ -128,10 +128,10 @@ class Lauf{
     switch(e.t){
      case'keks':if(n){this.kekse++;Ton.fx('muenze');puff(e.x+7,e.y+7,'#ffd76a',4,1);this.e.splice(i,1)}break;
      case'herz':case'reh':case'suppe':case'knoedel':case'punsch':case'socken':this.rollt(e);if(e.y>300){this.e.splice(i,1);break}if(!n||e.n<12)break;this.e.splice(i,1);puff(e.x+7,e.y+7,EXTRA[e.t][1],10,2);wort(EXTRA[e.t][0],e.x+8,e.y-8,EXTRA[e.t][1]);
-      if(e.t=='herz'){p.herz=Math.min(3,p.herz+1);Ton.fx('lat');if(!p.gr)this.wachse(1)}else if(e.t=='reh'||e.t=='suppe'){p.stark=480;p.kraft=e.t;p.herz=3;Ton.fx('sieg');if(!p.gr)this.wachse(1)}else if(e.t=='knoedel'){if(p.gr==2)p.herz=Math.min(3,p.herz+1);this.wachse(2)}else{p[e.t=='punsch'?'flott':'hopp']=600;Ton.fx('extra')}break;
+      if(e.t=='herz'){p.herz=Math.min(3,p.herz+1);Ton.fx('lat');if(!p.gr)this.wachse(1)}else if(e.t=='reh'||e.t=='suppe'){p.stark=480;p.kraft=e.t;if(this.sg<2)p.herz=3;Ton.fx('sieg');if(!p.gr)this.wachse(1)}else if(e.t=='knoedel'){if(p.gr==2&&this.sg<2)p.herz=Math.min(3,p.herz+1);this.wachse(2)}else{p[e.t=='punsch'?'flott':'hopp']=600;Ton.fx('extra')}break;
      case'lat':e.y=e.y0+Math.sin(T*.06)*2;if(n){this.lat++;Ton.fx('lat');puff(e.x+7,e.y+8,'#ffd76a',18,2.2);wort('Laterne '+this.lat+'/3',e.x+7,e.y-6,'#ffd76a');this.e.splice(i,1)}break;
      case'mucki':if(n&&!e.da){e.da=1;wort(muckiDa(this.nr),e.x+12,e.y-10,'#ffb27a');puff(e.x+12,e.y+8,'#ffb27a',14,2)}break;
-     case'fahne':if(n&&!e.an){e.an=1;this.cp={x:e.x+4,y:e.y+e.h};if(this.sg<2){p.herz=Math.min(3,p.herz+1);if(!p.gr)this.wachse(1)}Ton.fx('reihe');wort('Gespeichert',e.x+10,e.y-6)}break;
+     case'fahne':if(n&&!e.an){e.an=1;this.cp={x:e.x+4,y:e.y+e.h};if(this.sg<2){p.herz=this.sg?Math.min(3,p.herz+1):3;if(!p.gr)this.wachse(1)}Ton.fx('reihe');wort('Gespeichert',e.x+10,e.y-6)}break;
      case'zacke':if(n){Ton.spiel('');Ton.fx('sieg');this.ende=1;this.e.splice(i,1);puff(e.x+8,e.y+12,'#ffc94a',40,3)}break;
      case'feder':if(e.d)e.d--;if(n&&p.vy>=0){p.vy=-9;p.hoch=1;p.coy=0;p.boden=0;p.dop=0;e.d=12;Ton.fx('feder')}break;
      case'saege':e.x=e.x0-2+Math.sin(T*.03*this.fl+e.x0)*e.r;if(n)this.aua(p.x<e.x?-1:1);break;

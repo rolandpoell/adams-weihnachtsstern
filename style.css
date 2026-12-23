@@ -148,3 +148,6 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .karte.wahl b{display:block;font-size:21px}.karte.wahl small{display:block;font-size:14px;font-weight:600;margin-top:2px;text-wrap:balance}
 .menuefenster .reihe .btn:last-child{grid-column:1/-1}
 @media (orientation:landscape){.karte.wahl{max-width:660px;padding:16px}.karte.wahl .reihe{flex-direction:row;flex-wrap:nowrap;gap:10px}.karte.wahl .btn{flex:1 1 0;min-width:0;padding:10px 8px}}
+.heikel{display:inline-block;margin-top:8px;color:#ff9fb0}
+.verloren .reihe{display:grid;grid-template-columns:1fr 1fr}.verloren .reihe .btn{padding:0 8px}.verloren .reihe .btn:first-child{grid-column:1/-1;min-height:60px;font-size:21px}
+@media (max-height:430px){.verloren canvas{display:none}.verloren .reihe .btn:first-child{min-height:52px}}

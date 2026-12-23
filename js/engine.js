@@ -64,7 +64,11 @@ let wach=null;const wachBleiben=()=>{try{navigator.wakeLock?.request('screen').t
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&wach)wachBleiben();if(document.hidden){if(Ton.ac)Ton.ac.suspend();pausieren()}else Ton.init()});
 
 /* Schleife mit festem Takt */
-function schritt(){T++;if(window.AUTO)AUTO(szene);if(szene&&szene.schritt)szene.schritt();for(const k in H)H[k]=0}
+function schritt(){T++;if(szene&&szene.aus)return ausklang(szene);if(window.AUTO)AUTO(szene);if(szene&&szene.schritt)szene.schritt();for(const k in H)H[k]=0}
+/* Scheitern gibt es nur auf Schwer: Die Figur purzelt aus dem Bild, dann kommt das Fenster zum Neuversuch */
+function scheitern(L,text){if(L.aus||L.ende)return;L.aus=1;L.grund=text;los();Ton.spiel('');Ton.fx('aus');brumm();if(L.at){L.p.vy=-6.5;L.p.inv=L.p.stark=0}}
+function ausklang(L){pSchritt();for(const k in H)H[k]=0;if(L.at){L.p.vy+=.3;L.p.y+=L.p.vy}if(++L.aus!=80)return;pause=true;
+  const neu=()=>starte(L.nr,true);fenster({bild:POR('wichtel'),titel:VERLOREN[Math.random()*VERLOREN.length|0],text:L.grund,knoepfe:[['Nochmal',neu],['Stufe ändern',()=>stufenwahl(neu,'Die Station beginnt dann von vorne.'),1],['Zur Karte',()=>karte(L.nr),1]]}).firstChild.classList.add('verloren')}
 let alt=0,rest=0,TEMPO=1;
 function bild(t){requestAnimationFrame(bild);const d=Math.min(60,t-alt);alt=t;if(!szene)return;if(!pause){rest+=d*TEMPO;while(rest>=16.6){rest-=16.667;schritt();if(pause){rest=0;break}}}szene.male(G)}
 
@@ -80,7 +84,7 @@ function dialog(zeilen,fertig){let i=-1,txt='',n=0,uhr;pause=true;los();
   const next=()=>{if(n<txt.length&&i>=0){n=txt.length;p.textContent=txt;return}if(++i>=zeilen.length)return ende();const[w,t]=zeilen[i];txt=stufig(t);n=0;d.querySelector('.sprech').firstChild.replaceWith(POR(w));
     d.querySelector('strong').textContent=NAMEN[w];Ton.fx('klick');clearInterval(uhr);uhr=setInterval(()=>{n=Math.min(txt.length,n+1);p.textContent=txt.slice(0,n);if(n>=txt.length)clearInterval(uhr)},22)};
   d.weiter=next;d.onclick=e=>{e.target.closest('.skip')?ende():next()};zeige(d);next()}
-function pausieren(){if(!szene||!szene.spiel||pause||ui.children.length)return;pause=true;los();
+function pausieren(){if(!szene||!szene.spiel||szene.aus||pause||ui.children.length)return;pause=true;los();
   menue([['Weiterspielen',()=>{leer();pause=false}],['Neu starten',()=>starte(szene.nr,true),1],['Zur Karte',()=>karte(),1]],()=>starte(szene.nr,true),()=>{leer();pause=false},'Die Station beginnt dann von vorne.')}
 /* Menü: im Spiel und auf der Landkarte gleich aufgebaut */
 function menue(oben,neu,zurueck,hinweis){const ton=()=>Ton.an?'Ton: an':'Ton: aus';
